@@ -614,103 +614,21 @@
       <div class="container">
         <div class="timeline">
 
-          <!-- v2.4.0 -->
+          <!-- v1.4.0 -->
           <div class="timeline-entry reveal">
             <div class="timeline-dot"></div>
             <div class="entry-card">
               <div class="entry-meta">
-                <span class="version-badge">v2.4.0</span>
-                <span class="entry-date">March 2026</span>
+                <span class="version-badge">v1.4.0</span>
+                <span class="entry-date">August 2026</span>
               </div>
-              <h3>AI-Assisted Formula Review &amp; Batch Slides</h3>
+              <h3>Deterministic AI Review Tie-Outs</h3>
               <ul>
-                <li>Introduced AI-assisted formula review in beta &mdash; scans models for broken references, circular logic, and hardcoded assumptions before they reach your MD's desk</li>
-                <li>Batch slide generation now lets you produce entire pitch decks from a single data source, mapping Excel tables directly to PowerPoint templates</li>
-                <li>Rebuilt the number formatting engine for faster parsing, better edge-case handling, and support for additional GAAP and IFRS conventions</li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- v2.3.1 -->
-          <div class="timeline-entry reveal">
-            <div class="timeline-dot"></div>
-            <div class="entry-card">
-              <div class="entry-meta">
-                <span class="version-badge">v2.3.1</span>
-                <span class="entry-date">February 2026</span>
-              </div>
-              <h3>Stability &amp; Compatibility Fixes</h3>
-              <ul>
-                <li>Resolved intermittent COM add-in stability issues that caused the plugin to disconnect during long Excel sessions</li>
-                <li>Improved compatibility with Excel 365 semi-annual and current channel builds, including the latest ribbon API changes</li>
-                <li>Fixed a rare crash when applying formatting presets to merged cell ranges</li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- v2.3.0 -->
-          <div class="timeline-entry reveal">
-            <div class="timeline-dot"></div>
-            <div class="entry-card">
-              <div class="entry-meta">
-                <span class="version-badge">v2.3.0</span>
-                <span class="entry-date">January 2026</span>
-              </div>
-              <h3>Custom Presets &amp; Team Collaboration</h3>
-              <ul>
-                <li>Custom formatting presets let you save and share your firm's exact formatting rules as reusable one-click configurations</li>
-                <li>Team collaboration sync keeps styles, templates, and presets in lockstep across your entire team with admin-controlled brand consistency</li>
-                <li>Added new PowerPoint templates including waterfall charts, IC memo layouts, and deal overview slides purpose-built for PE workflows</li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- v2.2.0 -->
-          <div class="timeline-entry reveal">
-            <div class="timeline-dot"></div>
-            <div class="entry-card">
-              <div class="entry-meta">
-                <span class="version-badge">v2.2.0</span>
-                <span class="entry-date">November 2025</span>
-              </div>
-              <h3>Model Audit Trail &amp; Performance Overhaul</h3>
-              <ul>
-                <li>Model audit trail tracks every change to your financial model with timestamped logs &mdash; see who modified which cells, when, and what the previous values were</li>
-                <li>Complete rewrite of the cell styling engine for more reliable formatting across complex workbooks with heavy conditional formatting</li>
-                <li>40% performance improvement across all formatting operations through optimized COM interop calls and smarter batch processing</li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- v2.1.0 -->
-          <div class="timeline-entry reveal">
-            <div class="timeline-dot"></div>
-            <div class="entry-card">
-              <div class="entry-meta">
-                <span class="version-badge">v2.1.0</span>
-                <span class="entry-date">September 2025</span>
-              </div>
-              <h3>PowerPoint Template Library &amp; Chart Tools</h3>
-              <ul>
-                <li>Launched the PowerPoint template library with 40+ finance-ready slide layouts including deal overview, org structure, and waterfall chart templates</li>
-                <li>New chart formatting tools automatically apply institutional styling to PowerPoint charts, matching your firm's color palette and typography</li>
-                <li>Multi-monitor support ensures the Hackabacus task pane and dialogs render correctly across mixed-DPI display configurations</li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- v2.0.0 -->
-          <div class="timeline-entry reveal">
-            <div class="timeline-dot"></div>
-            <div class="entry-card">
-              <div class="entry-meta">
-                <span class="version-badge">v2.0.0</span>
-                <span class="entry-date">July 2025</span>
-              </div>
-              <h3>Hackabacus 2.0 &mdash; Complete Redesign</h3>
-              <ul>
-                <li>Complete UI overhaul with a redesigned ribbon, modernized task pane, and streamlined workflows that cut clicks in half across every major feature</li>
-                <li>One-click number formatting applies institutional-grade formats to any Excel range instantly &mdash; supports GAAP, IFRS, and PE-standard conventions</li>
+                <li>AI Review now inventories native PowerPoint text, tables, cached chart values, and Hackabacus-linked sources locally to tie EBITDA, IRR, MOIC, equity need, revenue, valuation, leverage, and other labeled metrics across slides</li>
+                <li>Confirmed and possible inconsistencies are separated while scenario, period, scope, currency, adjustment basis, gross/net, and entry/exit differences remain distinct</li>
+                <li>Equivalent displays such as $1.2bn and $1,200mm normalize before comparison, with rounding tolerance based on displayed precision</li>
+                <li>The model receives only compact conflict candidates in one review request, materially reducing token usage while retaining local tie-outs if the provider fails</li>
+                <li>Local OpenAI-compatible models gain private-network validation, model discovery, structured-output fallback, and clearer privacy and context-size warnings</li>
               </ul>
             </div>
           </div>
