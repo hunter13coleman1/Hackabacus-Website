@@ -311,6 +311,16 @@
       background: var(--copper-light);
       transform: translateY(-1px);
     }
+    .download-btn.is-disabled,
+    .download-btn.is-disabled:hover {
+      background: var(--stone);
+      cursor: not-allowed;
+      transform: none;
+    }
+    .download-btn.is-disabled:focus-visible {
+      outline: 3px solid var(--copper-light);
+      outline-offset: 3px;
+    }
     .download-btn svg {
       width: 18px; height: 18px;
     }
@@ -510,7 +520,7 @@
     <section class="install-hero">
       <p class="eyebrow reveal">Installation Guide</p>
       <h1 class="reveal reveal-delay-1">Get Hackabacus Up and Running</h1>
-      <p class="reveal reveal-delay-2">Follow these steps to install the Hackabacus plugin for Excel and PowerPoint on Windows. The entire process takes less than ten minutes.</p>
+      <p class="reveal reveal-delay-2">Follow these steps to install the Hackabacus plugin for Excel and PowerPoint on Windows. No public Mac release is available yet; Mac requirements will appear after native acceptance testing.</p>
     </section>
 
     <!-- Steps -->
@@ -563,7 +573,15 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               Download for Windows
             </a>
+            <a class="download-btn is-disabled" id="install-mac-download" role="link" aria-disabled="true" tabindex="0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download for Mac
+            </a>
           </div>
+          <p>Mac version: <span id="install-mac-version">No release available</span></p>
+          <p id="install-mac-status" aria-live="polite">No Mac release is available yet. This button will activate only after a native-tested stable release is published.</p>
+          <p id="install-mac-requirements">Mac requirements: pending native acceptance.</p>
+          <p id="install-mac-release-notes">Mac release notes will appear with the first stable release.</p>
         </div>
       </article>
 
@@ -721,6 +739,7 @@
     </div>
   </footer>
 
+  <script src="/mac-release.js"></script>
   <script>
     // Scroll reveal
     const revealEls = document.querySelectorAll('.reveal');
@@ -742,6 +761,22 @@
         if (dlBtn && data.downloadUrl) dlBtn.href = data.downloadUrl;
       })
       .catch(() => {});
+
+    const macRequirements = document.getElementById('install-mac-requirements');
+    const macOSRequirement = { textContent: '' };
+    const macOfficeRequirement = { textContent: '' };
+    HackabacusMacRelease.initialize({
+      button: document.getElementById('install-mac-download'),
+      version: document.getElementById('install-mac-version'),
+      status: document.getElementById('install-mac-status'),
+      minimumMacOS: macOSRequirement,
+      minimumOffice: macOfficeRequirement,
+      releaseNotes: document.getElementById('install-mac-release-notes')
+    }).then((available) => {
+      if (available && macRequirements) {
+        macRequirements.textContent = 'Mac requirements: ' + macOSRequirement.textContent + '; ' + macOfficeRequirement.textContent + '.';
+      }
+    });
   </script>
 
 </body>
