@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "platform": "mac",
+  "channel": "stable",
+  "version": "1.0",
+  "downloadUrl": "https://example.com/Hackabacus.pkg",
+  "sha256": "not-a-checksum",
+  "minimumMacOS": "macOS 14 Sonoma",
+  "minimumOffice": "Microsoft 365 for Mac",
+  "releaseNotes": "Invalid fixture.",
+  "windowsReviewedThrough": "not-a-commit",
+  "nativeAcceptance": true
+}

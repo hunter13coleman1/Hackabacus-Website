@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "platform": "mac",
+  "channel": "stable",
+  "version": "1.0.0",
+  "downloadUrl": "https://zqfgy3elexr444hc.public.blob.vercel-storage.com/mac/releases/Hackabacus-1.0.0.pkg",
+  "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "minimumMacOS": "macOS 14 Sonoma",
+  "minimumOffice": "Microsoft 365 for Mac",
+  "releaseNotes": "Initial Mac release.",
+  "windowsReviewedThrough": "0123456789abcdef0123456789abcdef01234567",
+  "nativeAcceptance": true
+}
