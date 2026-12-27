@@ -9,14 +9,14 @@
   <meta name="description" content="Explore the Hackabacus product roadmap. See upcoming features for the Excel and PowerPoint finance plugin, including AI-assisted formula review, batch slide generation, and more." />
   <meta name="keywords" content="Hackabacus roadmap, Excel plugin roadmap, PowerPoint automation features, finance tools upcoming, Hackabacus features, Excel add-in planned features" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://hackabacus.com/roadmap" />
+  <link rel="canonical" href="https://www.hackabacus.com/roadmap" />
 
   <!-- Open Graph -->
   <meta property="og:title" content="Hackabacus Product Roadmap — What's Coming Next" />
   <meta property="og:description" content="See what's coming to Hackabacus. Upcoming features and improvements for the Excel and PowerPoint finance plugin." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hackabacus.com/roadmap" />
-  <meta property="og:image" content="https://hackabacus.com/og-image.jpg" />
+  <meta property="og:url" content="https://www.hackabacus.com/roadmap" />
+  <meta property="og:image" content="https://www.hackabacus.com/og-image.png" />
   <meta property="og:site_name" content="Hackabacus" />
 
   <!-- Twitter Card -->
@@ -30,29 +30,41 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Hackabacus",
+    "url": "https://www.hackabacus.com/",
+    "image": "https://www.hackabacus.com/og-image.png",
     "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Windows",
-    "description": "Professional Excel and PowerPoint plugin suite for private equity, investment banking, and finance professionals.",
-    "url": "https://hackabacus.com",
+    "operatingSystem": "Windows 10, Windows 11",
+    "softwareRequirements": "Windows 10 or later (64-bit); Excel 2016 or later, or Microsoft 365",
+    "description": "Excel and PowerPoint add-in for financial modeling: formatting shortcuts, formula auditing, model checks and linked slides. Sold to individuals from $14/month, with a 7-day trial.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Hackabacus, LLC",
+      "url": "https://www.hackabacus.com/"
+    },
     "offers": [
       {
         "@type": "Offer",
         "name": "Individual Monthly",
-        "price": "19",
+        "price": "14",
         "priceCurrency": "USD",
-        "priceValidUntil": "2026-12-31"
+        "description": "1 license, billed monthly",
+        "url": "https://www.hackabacus.com/#pricing"
       },
       {
         "@type": "Offer",
         "name": "Individual Annual",
-        "price": "149",
-        "priceCurrency": "USD"
+        "price": "139",
+        "priceCurrency": "USD",
+        "description": "2 licenses, billed yearly",
+        "url": "https://www.hackabacus.com/#pricing"
       },
       {
         "@type": "Offer",
-        "name": "Individual Perpetual",
+        "name": "Individual One-Time (Buy Outright)",
         "price": "349",
-        "priceCurrency": "USD"
+        "priceCurrency": "USD",
+        "description": "2 licenses, one-time payment, 1 year of free updates",
+        "url": "https://www.hackabacus.com/#pricing"
       }
     ]
   }
@@ -497,7 +509,7 @@
     <section class="page-header">
       <div class="container">
         <h1>Product Roadmap</h1>
-        <p>A look at where Hackabacus has been, what we're building now, and what's coming next for finance teams.</p>
+        <p>A look at where Hackabacus has been, what we're building now, and what's coming next.</p>
       </div>
     </section>
 
@@ -513,26 +525,32 @@
             </div>
 
             <div class="feature-card">
-              <h3>One-Click Number Formatting</h3>
-              <p class="description">Apply institutional-grade number formats to any Excel range in a single click.</p>
+              <h3>Number Format Cycles</h3>
+              <p class="description">Cycle general, date, currency, percent, and multiple formats from the keyboard. Each cycle is configurable.</p>
               <span class="badge badge--completed">Completed</span>
             </div>
 
             <div class="feature-card">
-              <h3>Excel Cell Styling Engine</h3>
-              <p class="description">Consistent cell borders, shading, and font styles that match your firm's standards.</p>
+              <h3>AutoColor and Style Cycles</h3>
+              <p class="description">Color inputs, formulas, and links by type across a selection, sheet, or workbook, with your own palettes.</p>
               <span class="badge badge--completed">Completed</span>
             </div>
 
             <div class="feature-card">
-              <h3>PowerPoint Template Library</h3>
-              <p class="description">Pre-built slide layouts designed for deal team presentations and IC decks.</p>
+              <h3>Model Check and Model Maps</h3>
+              <p class="description">Flag formula errors and inconsistencies, then map formula flow, one-off formulas, and dependency density.</p>
               <span class="badge badge--completed">Completed</span>
             </div>
 
             <div class="feature-card">
-              <h3>Model Audit Trail</h3>
-              <p class="description">Track every change to your financial model with timestamped revision history.</p>
+              <h3>Excel-to-PowerPoint Links</h3>
+              <p class="description">Send ranges and charts to slides as linked images, editable tables, or charts, and refresh them when the model changes.</p>
+              <span class="badge badge--completed">Completed</span>
+            </div>
+
+            <div class="feature-card">
+              <h3>AI Review for PowerPoint</h3>
+              <p class="description">Optional deck review using your own Claude, OpenAI, or Gemini API key, or a local model.</p>
               <span class="badge badge--completed">Completed</span>
             </div>
           </div>
@@ -563,8 +581,14 @@
             </div>
 
             <div class="feature-card">
-              <h3>Team Collaboration Sync</h3>
-              <p class="description">Real-time syncing of formatting presets and templates across your deal team.</p>
+              <h3>Shared Team Libraries</h3>
+              <p class="description">One shared set of styles, palettes, and shapes for everyone on a team plan.</p>
+              <span class="badge badge--in-progress">In Progress</span>
+            </div>
+
+            <div class="feature-card">
+              <h3>IT Deployment Tooling</h3>
+              <p class="description">Tools and documentation for IT teams that roll out Hackabacus centrally.</p>
               <span class="badge badge--in-progress">In Progress</span>
             </div>
           </div>
@@ -610,24 +634,26 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <a href="/" class="nav-logo"><img src="logos/hackabacus-logo-light.svg" alt="Hackabacus" class="nav-logo-img"></a>
-        <p class="footer-tagline">The finance professional's Excel and PowerPoint suite. Built for PE, banking, and infrastructure deal teams.</p>
+        <p class="footer-tagline">An Excel and PowerPoint add-in for financial modeling. Built for individual analysts.</p>
       </div>
       <div class="footer-col">
         <h4>Product</h4>
         <ul>
-          <li><a href="compare.html">Compare</a></li>
-          <li><a href="changelog.html">Changelog</a></li>
-          <li><a href="roadmap.html">Roadmap</a></li>
+          <li><a href="/incoming-analysts">Incoming Analysts</a></li>
+          <li><a href="/students">Student Pricing</a></li>
+          <li><a href="/compare">Compare</a></li>
+          <li><a href="/changelog">Changelog</a></li>
+          <li><a href="/roadmap">Roadmap</a></li>
           <li><a href="/download">Download</a></li>
-          <li><a href="docs.html">Documentation</a></li>
-          <li><a href="installation.html">Installation Guide</a></li>
+          <li><a href="/docs">Documentation</a></li>
+          <li><a href="/installation">Installation Guide</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Company</h4>
         <ul>
-          <li><a href="about.html">About</a></li>
-          <li><a href="blog.html">Blog</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/blog">Blog</a></li>
 
           <li><a href="mailto:hunter@hackabacus.com">Contact</a></li>
         </ul>
@@ -635,18 +661,18 @@
       <div class="footer-col">
         <h4>Legal</h4>
         <ul>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="terms.html">Terms of Service</a></li>
-          <li><a href="cookies.html">Cookie Policy</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+          <li><a href="/cookies">Cookie Policy</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <p class="footer-copy">&copy; 2026 Hackabacus, LLC. All rights reserved.</p>
       <div class="footer-legal">
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-        <a href="cookies.html">Cookies</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/cookies">Cookies</a>
       </div>
     </div>
   </footer>

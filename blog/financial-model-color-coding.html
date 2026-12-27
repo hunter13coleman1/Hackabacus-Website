@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Financial Model Color Coding: Blue, Black and Green</title>
+<meta name="description" content="Blue is a typed input, black is a formula, green links to another sheet. How to apply the colors in Excel with Go To Special, and mistakes to avoid." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://www.hackabacus.com/blog/financial-model-color-coding" />
+<meta property="og:title" content="Financial Model Color Coding: Blue, Black and Green" />
+<meta property="og:description" content="Blue is a typed input, black is a formula, green links to another sheet. How to apply the colors in Excel with Go To Special, and mistakes to avoid." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://www.hackabacus.com/blog/financial-model-color-coding" />
+<meta property="og:site_name" content="Hackabacus" />
+<meta property="og:image" content="https://www.hackabacus.com/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/page.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "url": "https://www.hackabacus.com/blog/financial-model-color-coding",
+   "name": "Financial Model Color Coding: Blue, Black and Green",
+   "description": "Blue is a typed input, black is a formula, green links to another sheet. How to apply the colors in Excel with Go To Special, and mistakes to avoid.",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Hackabacus",
+    "url": "https://www.hackabacus.com/",
+    "logo": "https://www.hackabacus.com/logos/hackabacus-logo.svg"
+   },
+   "headline": "Financial model color coding: blue, black, green and why",
+   "author": {
+    "@type": "Person",
+    "name": "Hunter Coleman",
+    "jobTitle": "Founder, Hackabacus"
+   },
+   "mainEntityOfPage": "https://www.hackabacus.com/blog/financial-model-color-coding",
+   "datePublished": "2026-12-27",
+   "dateModified": "2026-12-27"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.hackabacus.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://www.hackabacus.com/blog"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Financial model color coding: blue, black, green and why",
+     "item": "https://www.hackabacus.com/blog/financial-model-color-coding"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does blue font mean in a financial model?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Blue font usually marks a hardcoded number: something a person typed in, such as a historical figure or an assumption. It tells you which cells you can change."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does green font mean in Excel models?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Green usually marks a formula that pulls from another sheet in the same workbook. Not every firm uses it, so check the color key in the file."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should a formula with a typed number in it be blue or black?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Neither answer is good, because the typed number is hidden. Move the number to its own blue input cell and refer to it, so the formula can be plain black."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there an official standard for model colors?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No single standard applies everywhere. Blue inputs and black formulas are the common core; the colors for links vary by firm. Follow the house style you are given."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation"><div class="in">
+<a href="/"><img src="/logos/hackabacus-wordmark.svg" alt="Hackabacus home" /></a>
+<ul><li><a href="/#pricing">Pricing</a></li><li><a href="/incoming-analysts">Incoming analysts</a></li><li><a href="/students">Students</a></li><li><a href="/compare">Compare</a></li><li><a href="/docs">Docs</a></li><li><a href="/blog">Blog</a></li><li><a href="/download">Download</a></li></ul>
+</div></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog">Blog</a></nav>
+<h1>Financial model color coding: blue, black, green and why</h1>
+<p class="meta">Last updated 2026-12-27</p>
+<p class="lead">In most financial models, <strong>blue</strong> text is a number someone typed, <strong>black</strong> is a formula, and <strong>green</strong> is a link to another sheet. The colors tell a reader which cells to change and which to leave alone.</p>
+<p>If you are starting as an analyst, expect the models you are handed to use some version of this. Conventions vary by firm, group and professor, so follow the style you are given. If there is none, the table below is a sensible default.</p>
+<h2>The color conventions</h2>
+<div class="table-wrap"><table><thead><tr><th>Font color</th><th>Meaning</th><th>Example</th><th>How common</th></tr></thead><tbody>
+<tr><td><strong style="color:#0000FF">Blue</strong></td><td>Hardcoded number: a historical figure or an assumption</td><td><code>11000</code> or <code>8.0%</code></td><td>Standard</td></tr>
+<tr><td><strong style="color:#000">Black</strong></td><td>Formula that uses cells on the same sheet</td><td><code>=SUM(C8:C9)</code></td><td>Standard</td></tr>
+<tr><td><strong style="color:#007A33">Green</strong></td><td>Link to another sheet in the same workbook</td><td><code>='Cash Flow'!D26</code></td><td>Common; some firms leave these black</td></tr>
+<tr><td><strong style="color:#C00000">Red</strong></td><td>Link to another workbook</td><td><code style="white-space:nowrap">=[Budget.xlsx]Data!B4</code></td><td>Varies; some firms use red for warnings</td></tr>
+</tbody></table></div>
+<p>A light yellow fill behind input cells is also common. Whatever you choose, put a short color key on the first tab.</p>
+<h2>Why models use color</h2>
+<ul>
+<li><strong>You can see what is safe to change.</strong> Change a blue cell and the model should update. Type over a black cell and you break the chain.</li>
+<li><strong>Mistakes stand out.</strong> One blue number in a row of black projections usually means somebody typed over a formula.</li>
+<li><strong>Review is faster.</strong> The reviewer questions blue cells for their source and black cells for their logic. Those are different jobs.</li>
+</ul>
+<h2>How to color a sheet with native Excel</h2>
+<p>Excel has no built-in button for this, but Go To Special and Find All get you most of the way. Work in this order, because the later steps recolor some of the cells from the first. Save a copy first.</p>
+<h3>1. Turn all formulas black</h3>
+<ol>
+<li>Click any single cell, so Excel searches the whole sheet. To limit the search, select a range instead.</li>
+<li>Press <kbd>F5</kbd>, then <kbd>Alt+S</kbd> to open Go To Special.</li>
+<li>Choose <strong>Formulas</strong> and press <kbd>Enter</kbd>.</li>
+<li>Press <kbd>Alt</kbd>, <kbd>H</kbd>, <kbd>F</kbd>, <kbd>C</kbd> and pick black.</li>
+</ol>
+<h3>2. Turn links to other sheets green</h3>
+<ol>
+<li>Click a single cell, then press <kbd>Ctrl+F</kbd> and open <strong>Options</strong>.</li>
+<li>Search for <code>!</code> with <strong>Look in</strong> set to <strong>Formulas</strong>, then choose <strong>Find All</strong>.</li>
+<li>Press <kbd>Ctrl+A</kbd> to select every result, close the box and set the font to green.</li>
+</ol>
+<p>This finds references written with a sheet name. It misses named ranges, and it also picks up text that contains an exclamation mark and formulas containing <code>#REF!</code>. Look through the results before coloring. For links to other workbooks, repeat the search with <code>[</code> and use your external-link color. Table references also use square brackets, so check those too.</p>
+<h3>3. Turn typed numbers blue</h3>
+<ol>
+<li>Click a single cell and open Go To Special again with <kbd>F5</kbd>, <kbd>Alt+S</kbd>.</li>
+<li>Choose <strong>Constants</strong>. Untick Text, Logicals and Errors, so only <strong>Numbers</strong> stays ticked.</li>
+<li>Press <kbd>Enter</kbd> and set the font to blue. For the usual shade, choose More Colors and enter red 0, green 0, blue 255.</li>
+</ol>
+<p>Typed years and dates count as numbers, so your column headers may turn blue. That is accurate if they are typed. In our <a href="/blog/three-statement-model-formatting">free three-statement template</a>, only the first year is typed; the others add one to it.</p>
+<h2>Mistakes to avoid</h2>
+<ul>
+<li><strong>Hiding a number inside a formula.</strong> <code>=C8*1.05</code> looks like any other black formula, and Go To Special treats it as one. Put the 5% in a blue cell and write <code>=C8*(1+D4)</code>.</li>
+<li><strong>Coloring by hand and never updating.</strong> A cell that changes from input to formula keeps its old color. Recheck before you send the file.</li>
+<li><strong>Relying on color alone.</strong> Some readers cannot tell the colors apart, and some models are printed in black and white. Keep inputs together on one labeled tab as well.</li>
+<li><strong>Leaving mixed formulas undefined.</strong> <code>=C8*(1+Assumptions!D8)</code> uses both this sheet and another. Some people reserve green for pure links and leave this black. Our template makes any formula that refers to another tab green. Either works if the key says so.</li>
+</ul>
+<h2>Do it in one step with AutoColor</h2>
+<p>We make <a href="/">Hackabacus</a>, a paid add-in for Excel and PowerPoint on Windows. Its AutoColor command colors cells by type (inputs, formulas and links). Use <kbd>Ctrl+Alt+A</kbd> for the selection, <kbd>Ctrl+Alt+S</kbd> for the sheet or <kbd>Ctrl+Alt+Q</kbd> for the workbook. You can also set custom color palettes to match a house style.</p>
+<p>If you only format a model now and then, the native steps are enough. If you do it every week, an individual license is $139 a year (two licenses) or $14 a month, and <a href="/students">students pay half</a>. There is a 7-day trial: start it on the <a href="/#pricing">pricing page</a>, then install and activate the add-in with your key. There is no Mac version. See the <a href="/incoming-analysts">guide for incoming analysts</a> if you are setting up a personal PC before a new job.</p>
+<p>Check your firm’s software policy before installing any add-in on a work computer; many firms restrict them.</p>
+<p>Related: <a href="/blog/excel-shortcuts-investment-banking-students">native Excel shortcuts for analysts and students</a>.</p>
+<h2 id="faq">Common questions</h2>
+<h3>What does blue font mean in a financial model?</h3>
+<p>Blue font usually marks a hardcoded number: something a person typed in, such as a historical figure or an assumption. It tells you which cells you can change.</p>
+<h3>What does green font mean in Excel models?</h3>
+<p>Green usually marks a formula that pulls from another sheet in the same workbook. Not every firm uses it, so check the color key in the file.</p>
+<h3>Should a formula with a typed number in it be blue or black?</h3>
+<p>Neither answer is good, because the typed number is hidden. Move the number to its own blue input cell and refer to it, so the formula can be plain black.</p>
+<h3>Is there an official standard for model colors?</h3>
+<p>No single standard applies everywhere. Blue inputs and black formulas are the common core; the colors for links vary by firm. Follow the house style you are given.</p>
+
+</main>
+<footer class="site-footer"><div class="in">
+<div><img src="/logos/hackabacus-wordmark-light.svg" alt="Hackabacus" /><p>An Excel and PowerPoint add-in for financial modeling, for Windows.</p></div>
+<div><strong>Product</strong><ul><li><a href="/#pricing">Pricing</a></li><li><a href="/incoming-analysts">Incoming analysts</a></li><li><a href="/students">Student pricing</a></li><li><a href="/download">Download</a></li><li><a href="/changelog">Changelog</a></li><li><a href="/roadmap">Roadmap</a></li></ul></div>
+<div><strong>Compare</strong><ul><li><a href="/macabacus-alternatives">Macabacus alternatives</a></li><li><a href="/hackabacus-vs-macabacus">Hackabacus vs Macabacus</a></li><li><a href="/compare">Full comparison</a></li><li><a href="/excel-financial-modeling-software">Excel modeling software</a></li></ul></div>
+<div><strong>Help</strong><ul><li><a href="/docs">Documentation</a></li><li><a href="/installation">Installation guide</a></li><li><a href="/facts">Product facts</a></li><li><a href="/blog">Blog</a></li><li><a href="/about">About</a></li><li><a href="mailto:support@hackabacus.com">support@hackabacus.com</a></li></ul></div>
+</div><p class="copy">&copy; 2026 Hackabacus, LLC &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a></p></footer>
+</body>
+</html>

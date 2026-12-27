@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LBO Model Formatting in Excel: The Complete Guide</title>
+<meta name="description" content="Format an LBO model that others can check: color and sign conventions, custom number format codes that work in Excel, tab order, checks and print setup." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://www.hackabacus.com/blog/lbo-model-formatting-guide" />
+<meta property="og:title" content="LBO Model Formatting in Excel: The Complete Guide" />
+<meta property="og:description" content="Format an LBO model that others can check: color and sign conventions, custom number format codes that work in Excel, tab order, checks and print setup." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://www.hackabacus.com/blog/lbo-model-formatting-guide" />
+<meta property="og:site_name" content="Hackabacus" />
+<meta property="og:image" content="https://www.hackabacus.com/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/page.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "url": "https://www.hackabacus.com/blog/lbo-model-formatting-guide",
+   "name": "LBO Model Formatting in Excel: The Complete Guide",
+   "description": "Format an LBO model that others can check: color and sign conventions, custom number format codes that work in Excel, tab order, checks and print setup.",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Hackabacus",
+    "url": "https://www.hackabacus.com/",
+    "logo": "https://www.hackabacus.com/logos/hackabacus-logo.svg"
+   },
+   "headline": "The complete guide to LBO model formatting in Excel",
+   "author": {
+    "@type": "Person",
+    "name": "Hunter Coleman",
+    "jobTitle": "Founder, Hackabacus"
+   },
+   "mainEntityOfPage": "https://www.hackabacus.com/blog/lbo-model-formatting-guide",
+   "datePublished": "2026-12-27",
+   "dateModified": "2026-12-27"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.hackabacus.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://www.hackabacus.com/blog"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "The complete guide to LBO model formatting in Excel",
+     "item": "https://www.hackabacus.com/blog/lbo-model-formatting-guide"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is the Excel number format for a multiple such as 10.0x?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Use the custom format 0.0\"x\". For a version that shows negatives in brackets and zero as a dash, use 0.0\"x\"_);(0.0\"x\");\"-\"_);@_)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should expenses be positive or negative in an LBO model?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Either works if it is consistent. Showing costs and cash outflows as negatives lets every subtotal be a simple sum, which is easier to check."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I show 2027E in a header and still use it in formulas?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Type 2027 as a number and apply the custom format 0\"E\". The cell displays 2027E, but formulas still read 2027."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does _) mean in an Excel number format?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It adds a space as wide as a closing bracket. Positive numbers then line up with negative numbers shown in brackets."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation"><div class="in">
+<a href="/"><img src="/logos/hackabacus-wordmark.svg" alt="Hackabacus home" /></a>
+<ul><li><a href="/#pricing">Pricing</a></li><li><a href="/incoming-analysts">Incoming analysts</a></li><li><a href="/students">Students</a></li><li><a href="/compare">Compare</a></li><li><a href="/docs">Docs</a></li><li><a href="/blog">Blog</a></li><li><a href="/download">Download</a></li></ul>
+</div></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog">Blog</a></nav>
+<h1>The complete guide to LBO model formatting in Excel</h1>
+<p class="meta">Last updated 2026-12-27</p>
+<p class="lead">A well-formatted LBO model shows a reader three things without asking: which cells are assumptions, how the numbers flow, and whether the model ties. To get there, use blue inputs and black formulas, one sign convention, a small set of number formats, tabs in calculation order, visible checks and pages that print. Each is set out below with codes you can paste into Excel.</p>
+
+<h2>Color conventions</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Cell type</th><th>Font color</th><th>LBO example</th></tr></thead>
+<tbody>
+<tr><td>Typed input</td><td>Blue (0, 0, 255)</td><td>Entry multiple, interest margin, exit year</td></tr>
+<tr><td>Formula on the same sheet</td><td>Black (0, 0, 0)</td><td>Purchase price, interest expense</td></tr>
+<tr><td>Link to another sheet</td><td>Green (0, 128, 0)</td><td>EBITDA pulled into the debt schedule</td></tr>
+<tr><td>Link to another workbook</td><td>Red (255, 0, 0)</td><td>Best removed before you share the file</td></tr>
+</tbody></table></div>
+<p>This is a common convention, not a law. Firms differ most on green and red, so put a key on the cover. Font color shows what a cell is. Use a light fill only for cells a reader is invited to change, such as the case selector. For more detail, read <a href="/blog/financial-model-color-coding">Financial model color coding: blue, black, green and why</a>.</p>
+<p>Never put an assumption inside a formula. <code>=E10*1.05</code> looks black and hides a growth rate. Give the 5% its own blue cell.</p>
+
+<h2>Sign conventions</h2>
+<p>Choose one and state it on the cover. We suggest inflows positive and outflows negative, because every subtotal becomes a sum.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Section</th><th>Convention</th><th>Subtotal</th></tr></thead>
+<tbody>
+<tr><td>Income statement</td><td>Revenue positive, costs and interest negative</td><td><code>=SUM()</code> of the lines</td></tr>
+<tr><td>Cash flow</td><td>Capex, debt repayment and increases in working capital negative</td><td><code>=SUM()</code> of the lines</td></tr>
+<tr><td>Debt schedule</td><td>Balances positive, repayments negative</td><td>Opening + drawdowns + repayments = closing</td></tr>
+<tr><td>Sources and uses</td><td>Everything positive</td><td>Total sources = total uses</td></tr>
+<tr><td>Returns</td><td>Investment negative, proceeds positive</td><td>Row feeds <code>IRR</code> or <code>XIRR</code></td></tr>
+</tbody></table></div>
+<p>The usual failure is a row that changes sign between tabs. If interest is negative on the income statement and positive in the debt schedule, flip it once, in the linking cell, and say so in the label.</p>
+
+<h2>Number formats that work in Excel</h2>
+<p>Select the cells, press <kbd>Ctrl+1</kbd>, choose Custom, and paste the code into the Type box. These codes use US separators.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Use</th><th>Code</th><th>Positive</th><th>Negative</th><th>Zero</th></tr></thead>
+<tbody>
+<tr><td>Amounts</td><td><code>#,##0.0_);(#,##0.0);"-"_);@_)</code></td><td>1,234.5</td><td>(1,234.5)</td><td>-</td></tr>
+<tr><td>First row and totals</td><td><code>$#,##0.0_);($#,##0.0);"-"_);@_)</code></td><td>$1,234.5</td><td>($1,234.5)</td><td>-</td></tr>
+<tr><td>Percentages</td><td><code>0.0%_);(0.0%);"-"_);@_)</code></td><td>12.3%</td><td>(5.5%)</td><td>-</td></tr>
+<tr><td>Multiples</td><td><code>0.0"x"_);(0.0"x");"-"_);@_)</code></td><td>10.0x</td><td>(1.5x)</td><td>-</td></tr>
+<tr><td>MOIC</td><td><code>0.00"x"_);(0.00"x");"-"_);@_)</code></td><td>2.36x</td><td>(0.50x)</td><td>-</td></tr>
+<tr><td>Spreads</td><td><code>#,##0" bps"_);(#,##0" bps");"-"_);@_)</code></td><td>450 bps</td><td>(25 bps)</td><td>-</td></tr>
+<tr><td>Dollars shown in millions</td><td><code>#,##0.0,,_);(#,##0.0,,);"-"_);@_)</code></td><td>1,234.6</td><td>(1,234.6)</td><td>-</td></tr>
+<tr><td>Year header</td><td><code>0"A"</code> or <code>0"E"</code></td><td>2027E</td><td></td><td></td></tr>
+<tr><td>Check cell (0 or 1)</td><td><code>[=0]"OK";[Red]"ERROR"</code></td><td>ERROR</td><td></td><td>OK</td></tr>
+</tbody></table></div>
+<h3>How to read a code</h3>
+<ul>
+<li>Up to four sections, separated by semicolons: positive, negative, zero, text.</li>
+<li><code>_)</code> leaves a gap as wide as a closing bracket, so decimals line up.</li>
+<li>Text in quotation marks prints as written.</li>
+<li>Each comma after the last digit placeholder divides the displayed value by 1,000. The stored value does not change.</li>
+</ul>
+<p>Two traps. The dash appears only for an exact zero, so a balance of 0.04 shows as 0.0; that is useful, because it tells you a debt balance has not quite cleared. And scaling with commas hides units, so do not mix scaled and unscaled cells in one table. Microsoft lists the full rules in its <a href="https://support.microsoft.com/en-us/excel/review-guidelines-for-customizing-a-number-format">number format guidelines</a>.</p>
+
+<h2>A formatted sources and uses table</h2>
+<p>The example below is made up. The company has $50.0 million of EBITDA and is bought at 10.0x.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Sources ($ in millions)</th><th>Amount</th><th>x EBITDA</th><th>% of total</th></tr></thead>
+<tbody>
+<tr><td>Term loan</td><td>$225.0</td><td>4.5x</td><td>43.3%</td></tr>
+<tr><td>Senior notes</td><td>75.0</td><td>1.5x</td><td>14.4%</td></tr>
+<tr><td>Sponsor equity</td><td>220.0</td><td>4.4x</td><td>42.3%</td></tr>
+<tr><td><strong>Total sources</strong></td><td><strong>$520.0</strong></td><td><strong>10.4x</strong></td><td><strong>100.0%</strong></td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Uses ($ in millions)</th><th>Amount</th><th>x EBITDA</th><th>% of total</th></tr></thead>
+<tbody>
+<tr><td>Purchase price</td><td>$500.0</td><td>10.0x</td><td>96.2%</td></tr>
+<tr><td>Fees and expenses</td><td>15.0</td><td>0.3x</td><td>2.9%</td></tr>
+<tr><td>Cash to balance sheet</td><td>5.0</td><td>0.1x</td><td>1.0%</td></tr>
+<tr><td><strong>Total uses</strong></td><td><strong>$520.0</strong></td><td><strong>10.4x</strong></td><td><strong>100.0%</strong></td></tr>
+</tbody></table></div>
+<p>Currency signs appear only on the first line and the total. Units sit in the header. The percentages for uses add to 100.1% as shown because of rounding, and the total is still calculated from the full values. If this company were sold after five years for $700.0 million with $180.0 million of net debt, equity proceeds would be $520.0 million: 2.36x and an 18.8% IRR, with no dividends along the way.</p>
+
+<h2>Tab order</h2>
+<ol>
+<li><strong>Cover:</strong> project name, date, version, units, color key, master check.</li>
+<li><strong>Summary:</strong> one page with returns, leverage and key financials.</li>
+<li><strong>Assumptions:</strong> transaction, operating cases, financing, tax.</li>
+<li><strong>Sources and uses</strong>, with the opening balance sheet adjustments.</li>
+<li><strong>Operating model:</strong> income statement, balance sheet, cash flow.</li>
+<li><strong>Debt schedule:</strong> cash sweep, interest, covenants.</li>
+<li><strong>Returns:</strong> exit, IRR, MOIC, sensitivities.</li>
+<li><strong>Checks.</strong></li>
+</ol>
+<p>Apart from the summary, calculations run left to right. Keep each year in the same column on every tab, and freeze panes below the header and to the right of the labels. For the statements themselves, see <a href="/blog/three-statement-model-formatting">how to format a three-statement model</a>.</p>
+
+<h2>Checks</h2>
+<p>Each check should return 0 for a pass and 1 for a fail:</p>
+<p><code>=IF(ABS(C20-C35)&lt;0.001,0,1)</code></p>
+<ul>
+<li>Sources equal uses.</li>
+<li>The balance sheet balances in every period, including at closing.</li>
+<li>Ending cash on the cash flow equals cash on the balance sheet.</li>
+<li>No debt balance is below zero, and the revolver is within its limit.</li>
+<li>Debt on the schedule equals debt on the balance sheet.</li>
+<li>Equity ownership adds to 100%.</li>
+</ul>
+<p>Sum them on the Checks tab, show the result on the cover, and apply the OK/ERROR format above. Do not round inside the test to force a pass. If your interest calculation is circular, add a switch that turns it off, so that an error can be cleared.</p>
+
+<h2>Print setup</h2>
+<ol>
+<li>Set a print area for each output tab: Page Layout &gt; Print Area.</li>
+<li>Choose landscape, set Width to 1 page, and leave Height on Automatic.</li>
+<li>Use Print Titles to repeat the header rows and the label column.</li>
+<li>Add the file name, tab name, date and page number to the footer.</li>
+<li>Check breaks in View &gt; Page Break Preview, so a debt tranche is not split across pages.</li>
+<li>Export a PDF and read it at normal size. If the text is too small, split the page.</li>
+</ol>
+
+<h2>Doing this faster with Hackabacus</h2>
+<p>Hackabacus is our product, so we have an interest in recommending it. It is an Excel and PowerPoint add-in for Windows, not an LBO template. It cycles configurable number formats (<kbd>Ctrl+Shift+8</kbd> for multiples), colors a sheet by inputs, formulas and links (<kbd>Ctrl+Alt+S</kbd>), and includes a Model Check for auditing (<kbd>Ctrl+Q</kbd>). Everything in this guide can also be done in plain Excel. If you are learning, format your first few models by hand so the rules stick. If you then format models every week, the add-in saves repeated steps.</p>
+<p>If you want to try it, the individual license is $14 a month, or $139 a year for 2 licenses. The 7-day trial starts at checkout on the <a href="/#pricing">pricing page</a>. You then <a href="/download">install the add-in</a> and activate it with the license key from checkout. Check your firm's software policy before installing any add-in on a work computer; many firms restrict them.</p>
+<p>Starting work soon? See <a href="/incoming-analysts">Hackabacus for incoming analysts</a>. Students pay half price; see <a href="/students">student pricing</a>.</p>
+<p><a class="btn" href="/#pricing">See the individual plan</a><a class="btn alt" href="/incoming-analysts">Guide for incoming analysts</a></p>
+<h2 id="faq">Common questions</h2>
+<h3>What is the Excel number format for a multiple such as 10.0x?</h3>
+<p>Use the custom format 0.0&quot;x&quot;. For a version that shows negatives in brackets and zero as a dash, use 0.0&quot;x&quot;_);(0.0&quot;x&quot;);&quot;-&quot;_);@_).</p>
+<h3>Should expenses be positive or negative in an LBO model?</h3>
+<p>Either works if it is consistent. Showing costs and cash outflows as negatives lets every subtotal be a simple sum, which is easier to check.</p>
+<h3>How do I show 2027E in a header and still use it in formulas?</h3>
+<p>Type 2027 as a number and apply the custom format 0&quot;E&quot;. The cell displays 2027E, but formulas still read 2027.</p>
+<h3>What does _) mean in an Excel number format?</h3>
+<p>It adds a space as wide as a closing bracket. Positive numbers then line up with negative numbers shown in brackets.</p>
+
+</main>
+<footer class="site-footer"><div class="in">
+<div><img src="/logos/hackabacus-wordmark-light.svg" alt="Hackabacus" /><p>An Excel and PowerPoint add-in for financial modeling, for Windows.</p></div>
+<div><strong>Product</strong><ul><li><a href="/#pricing">Pricing</a></li><li><a href="/incoming-analysts">Incoming analysts</a></li><li><a href="/students">Student pricing</a></li><li><a href="/download">Download</a></li><li><a href="/changelog">Changelog</a></li><li><a href="/roadmap">Roadmap</a></li></ul></div>
+<div><strong>Compare</strong><ul><li><a href="/macabacus-alternatives">Macabacus alternatives</a></li><li><a href="/hackabacus-vs-macabacus">Hackabacus vs Macabacus</a></li><li><a href="/compare">Full comparison</a></li><li><a href="/excel-financial-modeling-software">Excel modeling software</a></li></ul></div>
+<div><strong>Help</strong><ul><li><a href="/docs">Documentation</a></li><li><a href="/installation">Installation guide</a></li><li><a href="/facts">Product facts</a></li><li><a href="/blog">Blog</a></li><li><a href="/about">About</a></li><li><a href="mailto:support@hackabacus.com">support@hackabacus.com</a></li></ul></div>
+</div><p class="copy">&copy; 2026 Hackabacus, LLC &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a></p></footer>
+</body>
+</html>

@@ -9,14 +9,14 @@
   <meta name="description" content="Stay up to date with the latest Hackabacus product updates, new features, and improvements for our Excel and PowerPoint finance plugin. See what's new in every release." />
   <meta name="keywords" content="Hackabacus changelog, Excel plugin updates, PowerPoint finance tools updates, Hackabacus release notes, finance plugin new features" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://hackabacus.com/changelog" />
+  <link rel="canonical" href="https://www.hackabacus.com/changelog" />
 
   <!-- Open Graph -->
   <meta property="og:title" content="Hackabacus Changelog — Latest Updates & New Features" />
   <meta property="og:description" content="Stay up to date with the latest Hackabacus product updates, new features, and improvements for our Excel and PowerPoint finance plugin." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hackabacus.com/changelog" />
-  <meta property="og:image" content="https://hackabacus.com/og-image.jpg" />
+  <meta property="og:url" content="https://www.hackabacus.com/changelog" />
+  <meta property="og:image" content="https://www.hackabacus.com/og-image.png" />
   <meta property="og:site_name" content="Hackabacus" />
 
   <!-- Twitter Card -->
@@ -30,28 +30,41 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Hackabacus",
+    "url": "https://www.hackabacus.com/",
+    "image": "https://www.hackabacus.com/og-image.png",
     "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Windows",
-    "description": "Professional Excel and PowerPoint plugin suite for private equity and finance professionals.",
+    "operatingSystem": "Windows 10, Windows 11",
+    "softwareRequirements": "Windows 10 or later (64-bit); Excel 2016 or later, or Microsoft 365",
+    "description": "Excel and PowerPoint add-in for financial modeling: formatting shortcuts, formula auditing, model checks and linked slides. Sold to individuals from $14/month, with a 7-day trial.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Hackabacus, LLC",
+      "url": "https://www.hackabacus.com/"
+    },
     "offers": [
       {
         "@type": "Offer",
         "name": "Individual Monthly",
-        "price": "19",
+        "price": "14",
         "priceCurrency": "USD",
-        "priceValidUntil": "2026-12-31"
+        "description": "1 license, billed monthly",
+        "url": "https://www.hackabacus.com/#pricing"
       },
       {
         "@type": "Offer",
         "name": "Individual Annual",
-        "price": "149",
-        "priceCurrency": "USD"
+        "price": "139",
+        "priceCurrency": "USD",
+        "description": "2 licenses, billed yearly",
+        "url": "https://www.hackabacus.com/#pricing"
       },
       {
         "@type": "Offer",
-        "name": "Individual Perpetual",
+        "name": "Individual One-Time (Buy Outright)",
         "price": "349",
-        "priceCurrency": "USD"
+        "priceCurrency": "USD",
+        "description": "2 licenses, one-time payment, 1 year of free updates",
+        "url": "https://www.hackabacus.com/#pricing"
       }
     ]
   }
@@ -605,7 +618,7 @@
       <div class="container">
         <p class="eyebrow" style="margin-bottom:16px;">Changelog</p>
         <h1>What's new in Hackabacus</h1>
-        <p>Every update, improvement, and fix shipped to the Hackabacus Excel and PowerPoint plugin. Follow along as we build the best finance toolkit available.</p>
+        <p>Every update, improvement, and fix shipped to the Hackabacus Excel and PowerPoint plugin. The latest release is at the top.</p>
       </div>
     </section>
 
@@ -613,6 +626,22 @@
     <section class="changelog-section">
       <div class="container">
         <div class="timeline">
+
+          <!-- v1.4.8 -->
+          <div class="timeline-entry reveal">
+            <div class="timeline-dot"></div>
+            <div class="entry-card">
+              <div class="entry-meta">
+                <span class="version-badge">v1.4.8</span>
+                <span class="entry-date">November 2, 2026</span>
+              </div>
+              <h3>Working Decimal Shortcuts &amp; Align Over Table Cell</h3>
+              <ul>
+                <li>Ctrl+. and Ctrl+, add or remove a decimal place again, and keep custom formats such as dash zeros, negatives in brackets, percentages, 0.0x multiples and thousands scaling</li>
+                <li>New in PowerPoint: Shapes &gt; Align &gt; Align Over Table Cell centers the selected pictures or shapes over the table cell beneath each one, including merged and unequal cells</li>
+              </ul>
+            </div>
+          </div>
 
           <!-- v1.4.7 -->
           <div class="timeline-entry reveal">
@@ -710,7 +739,7 @@
         <div class="cta-box">
           <h2>Want to see what's coming next?</h2>
           <p>Check out our product roadmap for upcoming features, or let us know what you'd like to see in the next release.</p>
-          <a href="roadmap.html" class="btn-primary">View roadmap</a>
+          <a href="/roadmap" class="btn-primary">View roadmap</a>
         </div>
       </div>
     </section>
@@ -721,7 +750,7 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <a href="/" class="nav-logo"><img src="logos/hackabacus-logo-light.svg" alt="Hackabacus" class="nav-logo-img"></a>
-        <p class="footer-tagline">The finance professional's Excel and PowerPoint suite. Built for PE, banking, and infrastructure deal teams.</p>
+        <p class="footer-tagline">An Excel and PowerPoint add-in for financial modeling. Built for individual analysts.</p>
       </div>
       <div class="footer-col">
         <h4>Product</h4>
@@ -729,20 +758,22 @@
           <li><a href="/#features">Features</a></li>
           <li><a href="/#demo">Demo</a></li>
           <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/incoming-analysts">Incoming Analysts</a></li>
+          <li><a href="/students">Student Pricing</a></li>
           <li><a href="/#faq">FAQ</a></li>
-          <li><a href="compare.html">Compare</a></li>
-          <li><a href="changelog.html">Changelog</a></li>
-          <li><a href="roadmap.html">Roadmap</a></li>
+          <li><a href="/compare">Compare</a></li>
+          <li><a href="/changelog">Changelog</a></li>
+          <li><a href="/roadmap">Roadmap</a></li>
           <li><a href="/download">Download</a></li>
-          <li><a href="docs.html">Documentation</a></li>
-          <li><a href="installation.html">Installation Guide</a></li>
+          <li><a href="/docs">Documentation</a></li>
+          <li><a href="/installation">Installation Guide</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Company</h4>
         <ul>
-          <li><a href="about.html">About</a></li>
-          <li><a href="blog.html">Blog</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/blog">Blog</a></li>
 
           <li><a href="mailto:hunter@hackabacus.com">Contact</a></li>
           <li><a href="mailto:press@hackabacus.com">Press</a></li>
@@ -751,18 +782,18 @@
       <div class="footer-col">
         <h4>Legal</h4>
         <ul>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="terms.html">Terms of Service</a></li>
-          <li><a href="cookies.html">Cookie Policy</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+          <li><a href="/cookies">Cookie Policy</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <p class="footer-copy">&copy; 2026 Hackabacus, LLC. All rights reserved.</p>
       <div class="footer-legal">
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
-        <a href="cookies.html">Cookie Policy</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/cookies">Cookie Policy</a>
       </div>
     </div>
   </footer>

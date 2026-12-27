@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Model Check: Find Errors in an Excel Financial Model</title>
+<meta name="description" content="Scan a workbook for formula errors, long formulas, external links, hidden sheets and more. How to run it, change settings and use the fixes." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://www.hackabacus.com/docs/model-check" />
+<meta property="og:title" content="Model Check: Find Errors in an Excel Financial Model" />
+<meta property="og:description" content="Scan a workbook for formula errors, long formulas, external links, hidden sheets and more. How to run it, change settings and use the fixes." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://www.hackabacus.com/docs/model-check" />
+<meta property="og:site_name" content="Hackabacus" />
+<meta property="og:image" content="https://www.hackabacus.com/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/page.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "url": "https://www.hackabacus.com/docs/model-check",
+   "name": "Model Check: Find Errors in an Excel Financial Model",
+   "description": "Scan a workbook for formula errors, long formulas, external links, hidden sheets and more. How to run it, change settings and use the fixes.",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Hackabacus",
+    "url": "https://www.hackabacus.com/",
+    "logo": "https://www.hackabacus.com/logos/hackabacus-logo.svg"
+   },
+   "headline": "Model Check",
+   "author": {
+    "@type": "Person",
+    "name": "Hunter Coleman",
+    "jobTitle": "Founder, Hackabacus"
+   },
+   "mainEntityOfPage": "https://www.hackabacus.com/docs/model-check",
+   "datePublished": "2026-12-27",
+   "dateModified": "2026-12-27"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.hackabacus.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Docs",
+     "item": "https://www.hackabacus.com/docs"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Model Check",
+     "item": "https://www.hackabacus.com/docs/model-check"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation"><div class="in">
+<a href="/"><img src="/logos/hackabacus-wordmark.svg" alt="Hackabacus home" /></a>
+<ul><li><a href="/#pricing">Pricing</a></li><li><a href="/incoming-analysts">Incoming analysts</a></li><li><a href="/students">Students</a></li><li><a href="/compare">Compare</a></li><li><a href="/docs">Docs</a></li><li><a href="/blog">Blog</a></li><li><a href="/download">Download</a></li></ul>
+</div></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/docs">Docs</a></nav>
+<h1>Model Check</h1>
+<p class="meta">Last updated 2026-12-27</p>
+<p class="lead">Model Check scans the active workbook for errors and risky patterns and lists them by type. Press <kbd>Ctrl+Q</kbd> to open it. It is labeled beta in the app.</p>
+<h2 id="run">Run a check</h2>
+<ol>
+<li>Open the workbook and press <kbd>Ctrl+Q</kbd>, or choose <strong>Model Check</strong> in the Audit group.</li>
+<li>Click <strong>Analyze Workbook</strong>.</li>
+<li>Expand a group and click a result to go to that cell.</li>
+<li>Click the severity icon beside a result to dismiss it. If a wrench appears, clicking it applies a fix.</li>
+<li>Use search or the category filter to narrow the list. <strong>Copy</strong> puts the results on the clipboard, ready to paste into a sheet.</li>
+</ol>
+<h2 id="checks">What it checks</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Area</th><th scope="col">Checks</th></tr></thead>
+<tbody>
+<tr><td>Errors</td><td>Cells with formula errors, cells that refer to themselves, numbers stored as text</td></tr>
+<tr><td>Hard-to-read formulas</td><td>Long formulas, too many functions, operators or groups, deep nesting, double minus signs</td></tr>
+<tr><td>Risky functions</td><td>Volatile functions, VLOOKUP or HLOOKUP with an approximate match, deprecated functions (off by default)</td></tr>
+<tr><td>Hidden content</td><td>Hidden sheets, rows and columns; hidden names (off by default)</td></tr>
+<tr><td>Structure</td><td>Merged cells, links to other workbooks, manual calculation mode, old .xls format</td></tr>
+<tr><td>File size and clutter</td><td>Large used ranges, large files, many styles, names or conditional formatting rules, files not changed in over 24 months</td></tr>
+</tbody></table></div>
+<h2 id="settings">Change the settings</h2>
+<ol>
+<li>Click the settings button in the Model Check window.</li>
+<li>Click the icon beside a check to switch it between Error, Warning, Info and Off.</li>
+<li>Change a limit where there is one, such as formula length (50 characters by default).</li>
+<li>Run the analysis again.</li>
+</ol>
+<h2 id="fixes">Be careful with fixes</h2>
+<p>Save a version before using the wrench. Fixes edit your formulas and <kbd>Ctrl+Z</kbd> may not reverse them.</p>
+<ul>
+<li>The self-reference fix replaces the formula with 0.</li>
+<li>The error fix wraps the formula in IFERROR and shows a blank, which hides the cause.</li>
+<li>Fixes for complex formulas remove parentheses and can change the result.</li>
+<li>Check the value after a double-minus or lookup fix.</li>
+</ul>
+<h2 id="limits">Limits and notes</h2>
+<ul>
+<li>A clean result does not prove the model is right. Model Check looks at structure. It does not know whether your assumptions or logic make sense.</li>
+<li>It finds cells that refer directly to themselves. It does not map a circular reference that runs through several cells.</li>
+<li>Some checks in the settings list do not return results yet. These include unused inputs, duplicate formulas, partial inputs, outliers and uncolored inputs. To find inputs nothing uses, try the <a href="/docs/model-maps">Functional Map</a>.</li>
+<li>On sheets with more than 200,000 cells in use, cell-by-cell checks are skipped.</li>
+</ul>
+
+<h2 id="related">Related pages</h2>
+<ul>
+<li><a href="/docs/trace-and-super-find">Trace and Super Find</a></li>
+<li><a href="/docs/model-maps">Model maps</a></li>
+<li><a href="/docs/formula-tools">Formula tools</a></li>
+<li><a href="/docs/deck-check">Deck Check</a></li>
+</ul>
+
+<section class="cta"><h2>Try Hackabacus for 7 days</h2><p>One license for you, with every feature, in Excel and PowerPoint on Windows. After the trial it is $14/month or $139/year. Students pay half: $7/month or $69.50/year.</p><p><a class="btn" href="/#pricing">Start your trial</a><a class="btn alt" href="/students">Student pricing</a></p><p class="meta">Check your firm&rsquo;s software policy before installing any add-in on a work computer.</p></section>
+</main>
+<footer class="site-footer"><div class="in">
+<div><img src="/logos/hackabacus-wordmark-light.svg" alt="Hackabacus" /><p>An Excel and PowerPoint add-in for financial modeling, for Windows.</p></div>
+<div><strong>Product</strong><ul><li><a href="/#pricing">Pricing</a></li><li><a href="/incoming-analysts">Incoming analysts</a></li><li><a href="/students">Student pricing</a></li><li><a href="/download">Download</a></li><li><a href="/changelog">Changelog</a></li><li><a href="/roadmap">Roadmap</a></li></ul></div>
+<div><strong>Compare</strong><ul><li><a href="/macabacus-alternatives">Macabacus alternatives</a></li><li><a href="/hackabacus-vs-macabacus">Hackabacus vs Macabacus</a></li><li><a href="/compare">Full comparison</a></li><li><a href="/excel-financial-modeling-software">Excel modeling software</a></li></ul></div>
+<div><strong>Help</strong><ul><li><a href="/docs">Documentation</a></li><li><a href="/installation">Installation guide</a></li><li><a href="/facts">Product facts</a></li><li><a href="/blog">Blog</a></li><li><a href="/about">About</a></li><li><a href="mailto:support@hackabacus.com">support@hackabacus.com</a></li></ul></div>
+</div><p class="copy">&copy; 2026 Hackabacus, LLC &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a></p></footer>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AutoColor and Color Shortcuts in Excel: Hackabacus Docs</title>
+<meta name="description" content="Color inputs blue and formulas black with AutoColor, cycle font, fill and border colors, and set up your own Excel palette." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://www.hackabacus.com/docs/colors-and-styles" />
+<meta property="og:title" content="AutoColor and Color Shortcuts in Excel: Hackabacus Docs" />
+<meta property="og:description" content="Color inputs blue and formulas black with AutoColor, cycle font, fill and border colors, and set up your own Excel palette." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://www.hackabacus.com/docs/colors-and-styles" />
+<meta property="og:site_name" content="Hackabacus" />
+<meta property="og:image" content="https://www.hackabacus.com/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/page.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "url": "https://www.hackabacus.com/docs/colors-and-styles",
+   "name": "AutoColor and Color Shortcuts in Excel: Hackabacus Docs",
+   "description": "Color inputs blue and formulas black with AutoColor, cycle font, fill and border colors, and set up your own Excel palette.",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Hackabacus",
+    "url": "https://www.hackabacus.com/",
+    "logo": "https://www.hackabacus.com/logos/hackabacus-logo.svg"
+   },
+   "headline": "Colors and styles",
+   "author": {
+    "@type": "Person",
+    "name": "Hunter Coleman",
+    "jobTitle": "Founder, Hackabacus"
+   },
+   "mainEntityOfPage": "https://www.hackabacus.com/docs/colors-and-styles",
+   "datePublished": "2026-12-27",
+   "dateModified": "2026-12-27"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.hackabacus.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Docs",
+     "item": "https://www.hackabacus.com/docs"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Colors and styles",
+     "item": "https://www.hackabacus.com/docs/colors-and-styles"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation"><div class="in">
+<a href="/"><img src="/logos/hackabacus-wordmark.svg" alt="Hackabacus home" /></a>
+<ul><li><a href="/#pricing">Pricing</a></li><li><a href="/incoming-analysts">Incoming analysts</a></li><li><a href="/students">Students</a></li><li><a href="/compare">Compare</a></li><li><a href="/docs">Docs</a></li><li><a href="/blog">Blog</a></li><li><a href="/download">Download</a></li></ul>
+</div></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/docs">Docs</a></nav>
+<h1>Colors and styles</h1>
+<p class="meta">Last updated 2026-12-27</p>
+<p class="lead">AutoColor sets the font color of each cell by what it contains, so typed-in inputs look different from formulas. Separate shortcuts cycle font, fill and border colors, alignment and borders.</p>
+<h2 id="autocolor">AutoColor a model</h2>
+<ol>
+<li>Select a range and press <kbd>Ctrl+Alt+A</kbd>. For the whole sheet press <kbd>Ctrl+Alt+S</kbd>, and for the whole workbook <kbd>Ctrl+Alt+Q</kbd>.</li>
+<li>Look for colors you did not expect. A blue number in a row of black formulas is a hardcoded value.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Cell content</th><th scope="col">Default font color</th></tr></thead>
+<tbody>
+<tr><td>Typed-in numbers and dates</td><td>Blue</td></tr>
+<tr><td>Formulas</td><td>Black</td></tr>
+<tr><td>Links to other sheets</td><td>Green</td></tr>
+<tr><td>Links to other workbooks</td><td>Purple</td></tr>
+<tr><td>Hyperlinks</td><td>Orange</td></tr>
+<tr><td>Data provider functions (such as Bloomberg, Capital IQ and FactSet)</td><td>Dark gray</td></tr>
+<tr><td>Errors</td><td>Red</td></tr>
+</tbody></table></div>
+<p>AutoColor changes font color only, never the fill. It leaves text labels alone by default. <kbd>Ctrl+Alt+.</kbd> turns AutoColor colors on for the selection, and pressing it again resets the font to automatic.</p>
+<p>To change the colors, open <strong>Format &gt; AutoColor Settings</strong>. There you can also turn on <strong>AutoColor on entry</strong>, which colors cells as you type. It is off by default and skips edits of more than 100 cells.</p>
+<h2 id="color-cycles">Color cycles</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Shortcut</th><th scope="col">What it cycles</th><th scope="col">Defaults</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl+'</kbd></td><td>Font color</td><td>Blue, green, white, red, purple, dark orange, pink, automatic</td></tr>
+<tr><td><kbd>Ctrl+Shift+K</kbd></td><td>Fill color</td><td>Light blue, light yellow, light pink, white, dark blue, no fill</td></tr>
+<tr><td><kbd>Ctrl+Alt+Shift+'</kbd></td><td>Color of existing borders</td><td>Black, dark blue, medium blue, gray</td></tr>
+<tr><td><kbd>Ctrl+Alt+R</kbd></td><td>Pinstripes</td><td>Alternating rows, alternating columns, off</td></tr>
+<tr><td><kbd>Ctrl+Alt+C</kbd></td><td>Chart series colors</td><td>Your active palette</td></tr>
+</tbody></table></div>
+<p>The <strong>Font</strong>, <strong>Fill</strong> and <strong>Border Color</strong> buttons apply the last color you picked. The menu beside each one shows your palette. They also work on a selected part of a chart.</p>
+<h2 id="styles">Styles and layout</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Shortcut</th><th scope="col">What it cycles or toggles</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl+Shift+7</kbd></td><td>Borders: none, bottom, top and bottom, outline, all, thick bottom</td></tr>
+<tr><td><kbd>Ctrl+Shift+H</kbd></td><td>Left, center, right, center across selection</td></tr>
+<tr><td><kbd>Ctrl+Shift+V</kbd></td><td>Top, middle, bottom</td></tr>
+<tr><td><kbd>Ctrl+Shift+I</kbd></td><td>Indent, 0 to 3</td></tr>
+<tr><td><kbd>Ctrl+Shift+U</kbd></td><td>Underline: none, single, single accounting, double, double accounting</td></tr>
+<tr><td><kbd>Ctrl+Alt+O</kbd></td><td>Normal, bold, italic, bold italic</td></tr>
+<tr><td><kbd>Ctrl+Shift+F</kbd> / <kbd>Ctrl+Shift+G</kbd></td><td>Font size up / down by 1</td></tr>
+<tr><td><kbd>Ctrl+Shift+W</kbd></td><td>Wrap text on or off</td></tr>
+</tbody></table></div>
+<p><strong>Format &gt; Styles</strong> cycles Excel’s Normal, Good, Bad, Neutral, Input and Output cell styles.</p>
+<h2 id="palettes">Palettes</h2>
+<p>Create your own palette, or import colors from cells, in <strong>Settings &gt; Color Palette</strong>. The steps are in <a href="/docs/customization#palettes">customization</a>.</p>
+<h2 id="limits">Limits and notes</h2>
+<ul>
+<li>The format paintbrush (capture and apply) is not available yet, although it appears in the Shortcut Manager. Use Excel’s Format Painter.</li>
+<li>The blue/black toggle is assigned to <kbd>Ctrl+;</kbd>, but Excel keeps that key for inserting today’s date. To use the toggle, give it another key in the <a href="/docs/customization#shortcuts">Shortcut Manager</a>.</li>
+<li>Pinstripes replace any fill already in the range.</li>
+</ul>
+<div class="note"><p><strong>Save before large changes.</strong> Don’t count on <kbd>Ctrl+Z</kbd> to reverse a Hackabacus command in Excel. Press <kbd>Shift+F12</kbd> (Save Up) first to save a numbered version of the workbook.</p></div>
+
+<h2 id="related">Related pages</h2>
+<ul>
+<li><a href="/docs/customization">Customization</a></li>
+<li><a href="/docs/number-formats">Number formats</a></li>
+<li><a href="/blog/financial-model-color-coding">Color coding in financial models</a></li>
+<li><a href="/docs/keyboard-shortcuts">Keyboard shortcuts</a></li>
+</ul>
+
+<section class="cta"><h2>Try Hackabacus for 7 days</h2><p>One license for you, with every feature, in Excel and PowerPoint on Windows. After the trial it is $14/month or $139/year. Students pay half: $7/month or $69.50/year.</p><p><a class="btn" href="/#pricing">Start your trial</a><a class="btn alt" href="/students">Student pricing</a></p><p class="meta">Check your firm&rsquo;s software policy before installing any add-in on a work computer.</p></section>
+</main>
+<footer class="site-footer"><div class="in">
+<div><img src="/logos/hackabacus-wordmark-light.svg" alt="Hackabacus" /><p>An Excel and PowerPoint add-in for financial modeling, for Windows.</p></div>
+<div><strong>Product</strong><ul><li><a href="/#pricing">Pricing</a></li><li><a href="/incoming-analysts">Incoming analysts</a></li><li><a href="/students">Student pricing</a></li><li><a href="/download">Download</a></li><li><a href="/changelog">Changelog</a></li><li><a href="/roadmap">Roadmap</a></li></ul></div>
+<div><strong>Compare</strong><ul><li><a href="/macabacus-alternatives">Macabacus alternatives</a></li><li><a href="/hackabacus-vs-macabacus">Hackabacus vs Macabacus</a></li><li><a href="/compare">Full comparison</a></li><li><a href="/excel-financial-modeling-software">Excel modeling software</a></li></ul></div>
+<div><strong>Help</strong><ul><li><a href="/docs">Documentation</a></li><li><a href="/installation">Installation guide</a></li><li><a href="/facts">Product facts</a></li><li><a href="/blog">Blog</a></li><li><a href="/about">About</a></li><li><a href="mailto:support@hackabacus.com">support@hackabacus.com</a></li></ul></div>
+</div><p class="copy">&copy; 2026 Hackabacus, LLC &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a></p></footer>
+</body>
+</html>
