@@ -15,27 +15,25 @@ its license API going away, perpetual licenses included. Every customer must ins
 
 ## Step 1: License server (do now)
 
-1. In the Vercel project, open **Storage** and create a **Neon Postgres** database. This adds `DATABASE_URL`.
-2. In Lemon Squeezy, create an API key under **Settings > API** (live mode).
-3. On your computer, in this repo:
+No terminal needed. A daily job creates the tables and copies every license, activated computer and
+paid-through date from Lemon Squeezy. It stops by itself at the shutdown.
 
-   ```
-   npm install
-   npx vercel link
-   npx vercel env pull .env.local
-   ```
+1. In Vercel, open the project whose **Settings > Domains** lists `www.hackabacus.com`. Two projects deploy
+   this repo (`hackabacus-website` and `hackabacus-website-gh4q`); only the live one needs this.
+2. **Storage > Create Database > Neon (Postgres)**. Connect it to that project for Production, with no
+   variable prefix. This adds `DATABASE_URL`.
+3. In Lemon Squeezy, create an API key under **Settings > API** (live mode).
+4. In Vercel, under **Settings > Environment Variables**, add for Production:
+   - `LEMONSQUEEZY_API_KEY`: the key from step 3
+   - `CRON_SECRET`: 32 or more random letters and numbers, from a password generator
+5. Merge the license server pull request. If it was already merged, redeploy so the variables take effect.
+6. **Settings > Cron Jobs**: run `/api/cron/import-lemonsqueezy` once. Its log shows totals per plan and how many
+   computers each license allows. The license count should match Lemon Squeezy. If a variable is missing,
+   the log names it.
+7. Run `LicenseChecks.exe https://www.hackabacus.com/api/licenses <a test key>` from the app repo.
 
-   Add `LEMONSQUEEZY_API_KEY=...` to `.env.local` (git ignores it), then:
-
-   ```
-   node --env-file=.env.local scripts/db-setup.mjs
-   node --env-file=.env.local scripts/import-lemonsqueezy.mjs
-   node --env-file=.env.local scripts/import-lemonsqueezy.mjs --apply
-   ```
-
-   The second command only previews. Check every customer is listed, and compare the machine limits with
-   `activations` in `api/_lib/plans.js`, which sets the limits for new sales.
-4. Deploy, then run `LicenseChecks.exe https://www.hackabacus.com/api/licenses <a test key>` from the app repo.
+Existing customers keep the computer limit they have in Lemon Squeezy. New sales use `activations` in
+`api/_lib/plans.js`, which matches the pricing page: 1 for monthly, 2 for annual and one-time.
 
 ## Step 2: Release the add-in (right after step 1 passes)
 
@@ -70,7 +68,8 @@ Until March 31 the server checks imported keys with Lemon Squeezy, so old and ne
 
 ## Step 5: Last week of March
 
-1. Run the import with `--apply` once more. This is the last chance to copy keys and activated machines.
+1. In Vercel, check that the daily import succeeded on March 30, or run it by hand. This is the last chance to
+   copy keys and activated computers.
 2. Export orders, customers and tax documents from Lemon Squeezy.
 3. Subscriptions that never moved stay licensed until 14 days after their next renewal date.
    Use `npm run licenses -- extend <key> <date>` for anyone who should keep access.
@@ -83,7 +82,7 @@ appears when `CHECKOUT_PROVIDER=stripe`; before that the page tells students to 
 - `npm run stripe:setup` creates the `student-50` coupon. It works on Individual plans only and lasts as long as the
   subscription runs. Stripe coupons can't be edited, so to change that, give `STUDENT_COUPON` a new ID in
   `api/_lib/plans.js` and run the setup again.
-- If you set up the database before this was added, run `scripts/db-setup.mjs` again to create `student_codes`.
+- The daily job in step 1 creates the `student_codes` table.
 - Students without a .edu address: create a promotion code on `student-50` in the Stripe Dashboard, limited to one use.
 
 ## Vercel environment variables
@@ -91,12 +90,26 @@ appears when `CHECKOUT_PROVIDER=stripe`; before that the page tells students to 
 | Name | Needed for |
 |---|---|
 | `DATABASE_URL` | Everything (added by Neon) |
+| `LEMONSQUEEZY_API_KEY`, `CRON_SECRET` | Step 1. Remove both after the shutdown |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Step 3 |
 | `RESEND_API_KEY` | Step 3 |
 | `LICENSE_EMAIL_FROM` | Optional, default `Hackabacus <licenses@hackabacus.com>` |
 | `CHECKOUT_PROVIDER` | Set to `stripe` to switch the buttons |
 | `LEMONSQUEEZY_WEBHOOK_SECRET` | Step 4 |
 | `LEMONSQUEEZY_CUTOFF` | Optional, default `2027-03-31T00:00:00Z` |
+
+## Running commands by hand
+
+`npm run licenses`, `stripe:setup` and `ls:import` run on a computer with the project's variables:
+
+```
+npm install
+npx vercel link
+npx vercel env pull .env.local
+node --env-file=.env.local scripts/licenses.mjs find name@example.com
+```
+
+`.env.local` holds secrets; git ignores it.
 
 ## Tests
 

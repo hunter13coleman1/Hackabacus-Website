@@ -1,6 +1,6 @@
-import { readFile } from 'node:fs/promises';
-import { closePool, query } from '../api/_lib/db.js';
+import { closePool } from '../api/_lib/db.js';
+import { setupDatabase } from '../api/_lib/import.js';
 
-await query(await readFile(new URL('../db/schema.sql', import.meta.url), 'utf8'));
+await setupDatabase();
 await closePool();
 console.log('License tables are ready.');

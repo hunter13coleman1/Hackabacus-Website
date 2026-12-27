@@ -6,10 +6,11 @@ import { addLicense, getLicense, lemonSqueezyLive, outside, post, query, setup }
 import { setStripeForTests } from '../api/_lib/stripe.js';
 import { GET as checkout } from '../api/checkout/index.js';
 import { GET as checkoutLicense } from '../api/checkout/license.js';
+import { GET as cron } from '../api/cron/import-lemonsqueezy.js';
 import { POST as validate } from '../api/licenses/validate.js';
 import { POST as lsWebhook } from '../api/webhooks/lemonsqueezy.js';
 import { POST as stripeWebhook } from '../api/webhooks/stripe.js';
-import { runImport } from '../scripts/import-lemonsqueezy.mjs';
+import { runImport } from '../api/_lib/import.js';
 import { run as admin } from '../scripts/licenses.mjs';
 
 setup();
@@ -160,6 +161,48 @@ test('import previews, saves, can be repeated, and leaves migrated licenses alon
   await admin(['link', KEY, 'sub_77']);
   assert.match((await runImport({ apply: true }))[0].result, /kept/);
   assert.equal((await getLicense(KEY)).source, 'stripe');
+});
+
+test('the daily import sets up the tables, reports totals only, and stops at the shutdown', async () => {
+  const run = async (secret) => {
+    const res = await cron(new Request('https://www.hackabacus.com/api/cron/import-lemonsqueezy', { headers: secret ? { authorization: `Bearer ${secret}` } : {} }));
+    return { status: res.status, body: await res.json() };
+  };
+  let machines = [{ id: '1', attributes: { license_key_id: 1, identifier: 'machine-1', name: 'PC', created_at: '2026-08-10T00:00:00Z' } }];
+  outside.handler = (url) => {
+    const kind = new URL(url).pathname.split('/').pop();
+    const data = {
+      'license-keys': [{ id: '1', attributes: { key: KEY, order_id: 7, product_id: 9, user_name: 'A', user_email: 'a@example.com', activation_limit: 2, status: 'active', disabled: false, expires_at: null, created_at: '2026-08-10T00:00:00Z' } }],
+      'license-key-instances': machines,
+      orders: [{ id: '7', attributes: { first_order_item: { product_name: 'Hackabacus', variant_name: 'Annual' } } }],
+    }[kind] ?? [];
+    return Response.json({ data, links: {} });
+  };
+  const saved = { ...process.env };
+  try {
+    delete process.env.CRON_SECRET;
+    assert.equal((await run('undefined')).status, 401);
+    process.env.CRON_SECRET = 'a-long-random-secret';
+    assert.equal((await run()).status, 401);
+    assert.equal((await run('wrong')).status, 401);
+    assert.ok((await run('a-long-random-secret')).body.skipped); // after the shutdown
+    lemonSqueezyLive();
+    delete process.env.LEMONSQUEEZY_API_KEY;
+    assert.deepEqual((await run('a-long-random-secret')).body.missing, ['LEMONSQUEEZY_API_KEY']);
+    assert.equal(outside.calls.length, 0);
+
+    process.env.LEMONSQUEEZY_API_KEY = 'test';
+    await query('drop table activations, licenses');
+    const { status, body } = await run('a-long-random-secret');
+    assert.equal(status, 200);
+    assert.deepEqual(body, { licenses: 1, saved: 1, machines: 1, computersAllowed: { 'Hackabacus / Annual': { 2: 1 } } });
+
+    machines = []; // Lemon Squeezy half broken: nobody may lose their activation
+    assert.equal((await run('a-long-random-secret')).status, 500);
+    assert.equal((await query('select 1 from activations where deactivated_at is null')).rowCount, 1);
+  } finally {
+    for (const k of ['CRON_SECRET', 'LEMONSQUEEZY_API_KEY']) saved[k] === undefined ? delete process.env[k] : (process.env[k] = saved[k]);
+  }
 });
 
 test('admin commands issue, extend and disable licenses', async () => {

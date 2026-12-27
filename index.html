@@ -52,7 +52,7 @@
         "name": "Individual Monthly",
         "price": "14",
         "priceCurrency": "USD",
-        "description": "1 license, billed monthly",
+        "description": "For 1 PC, billed monthly",
         "url": "https://www.hackabacus.com/#pricing"
       },
       {
@@ -60,7 +60,7 @@
         "name": "Individual Annual",
         "price": "139",
         "priceCurrency": "USD",
-        "description": "2 licenses, billed yearly",
+        "description": "For 2 PCs, billed yearly",
         "url": "https://www.hackabacus.com/#pricing"
       },
       {
@@ -68,7 +68,7 @@
         "name": "Individual One-Time (Buy Outright)",
         "price": "349",
         "priceCurrency": "USD",
-        "description": "2 licenses, one-time payment, 1 year of free updates",
+        "description": "For 2 PCs, one-time payment, 1 year of free updates",
         "url": "https://www.hackabacus.com/#pricing"
       },
       {
@@ -110,7 +110,7 @@
         "name": "Can I buy Hackabacus for myself?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. The Individual plan is $14 a month (1 license), $139 a year (2 licenses), or $349 one-time (2 licenses and 1 year of free updates). Every feature is included, and you do not need a company account."
+          "text": "Yes. The Individual plan is $14 a month for 1 PC, $139 a year for 2 PCs, or $349 one-time for 2 PCs with 1 year of free updates. Every feature is included, and you do not need a company account."
         }
       },
       {
@@ -3496,7 +3496,7 @@
             <li><span class="check">&#10003;</span>PowerPoint integration</li>
             <li><span class="check">&#10003;</span>Keyboard shortcut engine</li>
             <li><span class="check">&#10003;</span>Formula audit &amp; trace tools</li>
-            <li><span class="check">&#10003;</span><span id="indLicenseLine">2 Licenses</span></li>
+            <li><span class="check">&#10003;</span><span id="indLicenseLine">Use on 2 PCs</span></li>
             <li><span class="check">&#10003;</span>Free updates</li>
           </ul>
           <a id="indSubscribeBtn" href="https://hackabacus.lemonsqueezy.com/checkout/buy/dd118cf7-0ee6-45a6-ac0c-8cbecb82a97b?embed=1" class="lemonsqueezy-button btn-pricing-primary">Subscribe</a>
@@ -3568,7 +3568,7 @@
       <div class="pricing-notes reveal">
         <p><strong>How the trial works:</strong> pick a monthly or annual plan here to start your 7-day trial and get a license key. Then <a href="/download" class="text-link">install Hackabacus</a> and activate the key. You are only charged after the trial, and you can cancel any time.</p>
         <p>Individual is $14/month, $139/year, or $349 one-time. Team is $12 per seat per month or $99 per seat per year. The one-time license includes 1 year of free updates.</p>
-        <p><strong>Students pay half:</strong> $7/month, $69.50/year, or $174.50 one-time. Email us from your school address before you check out. <a href="/students" class="text-link">How student pricing works</a></p>
+        <p><strong>Students pay half:</strong> $7/month, $69.50/year, or $174.50 one-time. Claim it on our student page before you check out. <a href="/students" class="text-link">How student pricing works</a></p>
       </div>
     </div>
   </section>
@@ -3585,7 +3585,7 @@
             Can I buy Hackabacus for myself?
             <span class="faq-chevron">&#9662;</span>
           </button>
-          <div class="faq-answer">Yes. The Individual plan is $14 a month (1 license), $139 a year (2 licenses), or $349 one-time (2 licenses and 1 year of free updates). Every feature is included, and you do not need a company account.</div>
+          <div class="faq-answer">Yes. The Individual plan is $14 a month for 1 PC, $139 a year for 2 PCs, or $349 one-time for 2 PCs with 1 year of free updates. Every feature is included, and you do not need a company account.</div>
         </div>
         <div class="faq-item reveal reveal-delay-1">
           <button class="faq-question" onclick="toggleFaq(this)">
@@ -3960,7 +3960,7 @@
 
       // Update license line for Individual card
       const licLine = document.getElementById('indLicenseLine');
-      if (licLine) licLine.textContent = mode === 'monthly' ? '1 License' : '2 Licenses';
+      if (licLine) licLine.textContent = mode === 'monthly' ? 'Use on 1 PC' : 'Use on 2 PCs';
 
       // Update Individual subscribe link for Lemon Squeezy
       const indBtn = document.getElementById('indSubscribeBtn');
