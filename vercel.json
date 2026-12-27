@@ -1,4 +1,8 @@
 {
+  "crons": [{ "path": "/api/cron/import-lemonsqueezy", "schedule": "23 9 * * *" }],
+  "functions": {
+    "api/cron/import-lemonsqueezy.js": { "includeFiles": "db/schema.sql", "maxDuration": 60 }
+  },
   "rewrites": [
     { "source": "/compare", "destination": "/compare.html" },
     { "source": "/about", "destination": "/about.html" },
