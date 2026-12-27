@@ -41,3 +41,13 @@ create table if not exists activations (
 );
 
 create index if not exists activations_license_idx on activations (license_id) where deactivated_at is null;
+
+-- One 50% student code per .edu address. Stripe tracks whether it has been used.
+create table if not exists student_codes (
+  id           bigint generated always as identity primary key,
+  email        text not null unique,
+  code         text not null unique,
+  sent_count   integer not null default 0,
+  last_sent_at timestamptz,
+  created_at   timestamptz not null default now()
+);

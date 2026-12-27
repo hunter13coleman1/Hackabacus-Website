@@ -54,9 +54,11 @@ Until March 31 the server checks imported keys with Lemon Squeezy, so old and ne
 4. Verify hackabacus.com as a sender in Resend.
 5. Set the variables below for Vercel's **Preview** environment and buy each plan with a test card. Confirm the
    trial, the discount code box and seat counts: Stripe's docs do not say how these behave with Managed Payments.
+   Also test a student code: request one on `/students` with a .edu address you can open, then buy each Individual
+   plan with it. Check that the total is half price, the second use is refused, and it does not work on Team plans.
 6. Repeat with live keys in **Production**, set `CHECKOUT_PROVIDER=stripe` and redeploy. The pricing buttons
    switch over. Remove the variable and redeploy to switch back.
-7. Recreate any discount codes in Stripe.
+7. Recreate any discount codes in Stripe. Student codes are automatic, see below.
 
 ## Step 4: Move existing subscriptions
 
@@ -72,6 +74,17 @@ Until March 31 the server checks imported keys with Lemon Squeezy, so old and ne
 2. Export orders, customers and tax documents from Lemon Squeezy.
 3. Subscriptions that never moved stay licensed until 14 days after their next renewal date.
    Use `npm run licenses -- extend <key> <date>` for anyone who should keep access.
+
+## Student codes
+
+`/students` emails a one-use, 50% off code to any .edu address (`api/students`, `api/_lib/students.js`). The form
+appears when `CHECKOUT_PROVIDER=stripe`; before that the page tells students to email support.
+
+- `npm run stripe:setup` creates the `student-50` coupon. It works on Individual plans only and lasts as long as the
+  subscription runs. Stripe coupons can't be edited, so to change that, give `STUDENT_COUPON` a new ID in
+  `api/_lib/plans.js` and run the setup again.
+- If you set up the database before this was added, run `scripts/db-setup.mjs` again to create `student_codes`.
+- Students without a .edu address: create a promotion code on `student-50` in the Stripe Dashboard, limited to one use.
 
 ## Vercel environment variables
 

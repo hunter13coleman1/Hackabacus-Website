@@ -61,7 +61,7 @@
      "name": "What is a cheap Excel add-in for financial modeling if I'm a student?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Hackabacus costs students $7/month, $69.50/year or $174.50 one-time, which is 50% off the regular price. It has a 7-day trial with every feature. It needs Windows and desktop Excel. If your finance club or MBA program is in Macabacus's university program, you may be able to use Macabacus for free, so check that as well."
+      "text": "Hackabacus costs students $7/month, $69.50/year or $174.50 one-time, which is 50% off the regular price. Monthly and annual plans start with a 7-day trial that has every feature. It needs Windows and desktop Excel. If your finance club or MBA program is in Macabacus's university program, you may be able to use Macabacus for free, so check that as well."
      }
     },
     {
@@ -122,9 +122,9 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a></nav>
 <h1>Student pricing: 50% off for every student</h1>
 <p class="meta">Last updated 2026-12-27</p>
-<p class="lead">Every student gets 50% off Hackabacus: $7/month, $69.50/year or $174.50 one-time. To claim it, email <a href="mailto:support@hackabacus.com?subject=Student%20pricing%20request">support@hackabacus.com</a> from your school address before you check out, and say which plan you want.</p>
+<p class="lead">Every student gets 50% off Hackabacus: $7/month, $69.50/year or $174.50 one-time. You claim it with your school email address, before you check out.</p>
 <p>Hackabacus is an add-in for Excel and PowerPoint on Windows. It adds shortcuts and tools for formatting, building and checking financial models. Students get the same features as everyone else.</p>
-<p><a class="btn" href="mailto:support@hackabacus.com?subject=Student%20pricing%20request&amp;body=School%3A%20%0APlan%20(monthly%2C%20annual%20or%20one-time)%3A%20">Email for student pricing</a><a class="btn alt" href="#claim">See how to claim it</a></p>
+<p><a class="btn" href="#claim">Claim the student price</a><a class="btn alt" href="#prices">See prices</a></p>
 
 <h2 id="prices">Student prices</h2>
 <div class="table-wrap"><table>
@@ -141,14 +141,63 @@
 </ul>
 
 <h2 id="claim">How to claim the discount</h2>
+<p>First check your computer. You need Windows 10 or later (64-bit) and desktop Excel 2016 or later, or Microsoft 365. Hackabacus does not run on a Mac.</p>
+<p class="note" id="codeProblem" role="alert" hidden>That student code has been used or is not valid for that plan, so we stopped before charging you full price. Each code works once, on Individual plans. If something went wrong, email <a href="mailto:support@hackabacus.com">support@hackabacus.com</a>.</p>
+<div id="claimForm" hidden>
+<p>Enter your .edu address and we will email you a one-use code for 50% off.</p>
+<form class="field-row" id="studentForm">
+<label for="studentEmail">School email</label>
+<input id="studentEmail" name="email" type="email" autocomplete="email" required placeholder="you@school.edu" />
+<button class="btn" type="submit">Email my code</button>
+</form>
+<p id="studentStatus" role="status"></p>
+<ol>
+<li><strong>Open the email and choose a plan.</strong> The link takes you to checkout with the discount applied.</li>
+<li><strong>Start the 7-day trial.</strong> Monthly and annual plans include it. You are charged only after it ends, and you can cancel any time.</li>
+<li><strong><a href="/download">Download the installer</a> and run it.</strong> The <a href="/installation">installation guide</a> covers each step.</li>
+<li><strong>Activate your license key</strong> in Excel. The tools stay off until you do.</li>
+</ol>
+<p>School address doesn't end in .edu? <a href="mailto:support@hackabacus.com?subject=Student%20pricing%20request&amp;body=School%3A%20%0APlan%20(monthly%2C%20annual%20or%20one-time)%3A%20">Email us</a> from it instead.</p>
+</div>
+<div id="claimEmail">
 <p>Email us first, before you check out. The checkout on the website shows regular prices, and it is also what issues your license key.</p>
 <ol>
-<li><strong>Check your computer.</strong> You need Windows 10 or later (64-bit) and desktop Excel 2016 or later, or Microsoft 365.</li>
 <li><strong>Email <a href="mailto:support@hackabacus.com?subject=Student%20pricing%20request&amp;body=School%3A%20%0APlan%20(monthly%2C%20annual%20or%20one-time)%3A%20">support@hackabacus.com</a> from your school address.</strong> Say which plan you want: monthly, annual or one-time.</li>
 <li><strong>Start the 7-day trial at the student price we give you.</strong> The trial includes every feature. You are charged only after it ends, and you can cancel any time.</li>
 <li><strong><a href="/download">Download the installer</a> and run it.</strong> The <a href="/installation">installation guide</a> covers each step.</li>
 <li><strong>Activate your license key</strong> in Excel. The tools stay off until you do, so installing the add-in does not start the trial.</li>
 </ol>
+</div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  if (new URLSearchParams(location.search).get('code') === 'unavailable') $('codeProblem').hidden = false;
+  // Codes are issued through Stripe, so the form appears once Stripe runs checkout.
+  fetch('/api/checkout').then((r) => r.json()).then(({ provider }) => {
+    if (provider !== 'stripe') return;
+    $('claimForm').hidden = false;
+    $('claimEmail').hidden = true;
+  }).catch(() => {});
+  $('studentForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = e.target.querySelector('button'), status = $('studentStatus');
+    button.disabled = true;
+    status.textContent = 'Sending\u2026';
+    try {
+      const res = await fetch('/api/students', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: $('studentEmail').value }),
+      });
+      const data = await res.json();
+      status.textContent = res.ok
+        ? 'Check your school inbox and spam folder. If that address has not used its student code, it will arrive in a few minutes.'
+        : data.error;
+    } catch {
+      status.textContent = 'We could not reach the server. Try again, or email support@hackabacus.com.';
+    }
+    button.disabled = false;
+  });
+})();
+</script>
 <p>Graduating and starting a finance job? See <a href="/incoming-analysts">what to set up before analyst training</a>.</p>
 
 <h2 id="mac">If you have a Mac</h2>
@@ -178,7 +227,7 @@
 <li>Tell us the name of the club, your school, roughly how many members are interested and which plan they want.</li>
 <li>Mention how many members use Macs. The add-in will not work for them.</li>
 </ol>
-<p>Members who would rather sign up on their own can email us individually. The price is the same.</p>
+<p>Members can also claim the discount on their own, <a href="#claim">as above</a>. The price is the same.</p>
 
 <h2 id="macabacus">Compare Macabacus's university program first</h2>
 <p>Macabacus is a well-known add-in in this category. It <a href="https://help.macabacus.com/article/819-pricing-plans">says it does not offer student discounts</a>, but it does run a <a href="https://macabacus.com/university-program">university program</a> that gives free access to finance clubs and MBA programs that join. It asks them to help promote the sponsorship in return (checked December 2026).</p>
@@ -186,7 +235,7 @@
 <p>If you mainly need charts for slides, look at think-cell too. It offers a <a href="https://www.think-cell.com/en/order/free-think-cell-student-license">free license to enrolled students</a> for educational use (checked December 2026).</p>
 <h2 id="faq">Common questions</h2>
 <h3>What is a cheap Excel add-in for financial modeling if I&#x27;m a student?</h3>
-<p>Hackabacus costs students $7/month, $69.50/year or $174.50 one-time, which is 50% off the regular price. It has a 7-day trial with every feature. It needs Windows and desktop Excel. If your finance club or MBA program is in Macabacus&#x27;s university program, you may be able to use Macabacus for free, so check that as well.</p>
+<p>Hackabacus costs students $7/month, $69.50/year or $174.50 one-time, which is 50% off the regular price. Monthly and annual plans start with a 7-day trial that has every feature. It needs Windows and desktop Excel. If your finance club or MBA program is in Macabacus&#x27;s university program, you may be able to use Macabacus for free, so check that as well.</p>
 <h3>Do I have to be a finance major or in a finance club to get the discount?</h3>
 <p>No. All students get 50% off. You do not need to be in a club, and your school does not need an agreement with Hackabacus.</p>
 <h3>My school email doesn&#x27;t end in .edu. Can I still get the student price?</h3>

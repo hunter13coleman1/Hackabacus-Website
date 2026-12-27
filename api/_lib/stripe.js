@@ -2,7 +2,7 @@ import Stripe from 'stripe';
 import { query } from './db.js';
 import { sendLicenseEmail } from './email.js';
 import { newLicenseKey } from './licenses.js';
-import { getPlan, lookupKey } from './plans.js';
+import { getPlan, isIndividual, lookupKey } from './plans.js';
 
 let client;
 export function getStripe() {
@@ -17,7 +17,8 @@ export const setStripeForTests = (fake) => { client = fake; };
 /** Stripe checkout goes live only when CHECKOUT_PROVIDER=stripe is set in Vercel. */
 export const checkoutProvider = () => (process.env.CHECKOUT_PROVIDER === 'stripe' ? 'stripe' : 'lemonsqueezy');
 
-export async function createCheckout(planId, requestedSeats, siteUrl) {
+/** Returns null if a code was given but can't be used, so nobody lands on an unexpected full price. */
+export async function createCheckout(planId, requestedSeats, siteUrl, code) {
   const plan = getPlan(planId);
   const quantity = plan.minSeats
     ? Math.min(Math.max(Number.parseInt(requestedSeats, 10) || plan.minSeats, plan.minSeats), plan.maxSeats)
@@ -26,12 +27,21 @@ export async function createCheckout(planId, requestedSeats, siteUrl) {
   const prices = await getStripe().prices.list({ lookup_keys: [lookupKey(planId)], active: true, limit: 1 });
   if (!prices.data.length) throw new Error(`No active Stripe price with lookup key ${lookupKey(planId)}`);
 
+  let discount;
+  if (code) {
+    const { data: [promo] } = isIndividual(planId)
+      ? await getStripe().promotionCodes.list({ code, active: true, limit: 1 })
+      : { data: [] };
+    if (!promo) return null;
+    discount = { discounts: [{ promotion_code: promo.id }] };
+  }
+
   const metadata = { plan: planId };
   const session = await getStripe().checkout.sessions.create({
     mode: plan.interval ? 'subscription' : 'payment',
     line_items: [{ price: prices.data[0].id, quantity }],
     managed_payments: { enabled: true },
-    allow_promotion_codes: true,
+    ...(discount ?? { allow_promotion_codes: true }), // Stripe accepts one or the other
     metadata,
     ...(plan.interval && { subscription_data: { metadata, trial_period_days: plan.trialDays } }),
     success_url: `${siteUrl}/welcome?session_id={CHECKOUT_SESSION_ID}`,

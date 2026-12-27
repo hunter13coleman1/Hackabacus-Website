@@ -19,7 +19,7 @@ export function setup() {
     };
   });
   beforeEach(async () => {
-    await query('truncate licenses, activations restart identity');
+    await query('truncate licenses, activations, student_codes restart identity');
     outside.handler = null;
     outside.calls = [];
     process.env.LEMONSQUEEZY_CUTOFF = '2000-01-01T00:00:00Z'; // after shutdown unless a test says otherwise
