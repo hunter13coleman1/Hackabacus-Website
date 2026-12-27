@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How to Automate PowerPoint Decks for Investment Committee</title>
+<meta name="description" content="Link Excel to PowerPoint so IC deck numbers update with the model. Steps for native Paste Special links, where they break, and what an add-in changes." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://www.hackabacus.com/blog/automate-powerpoint-investment-committee" />
+<meta property="og:title" content="How to Automate PowerPoint Decks for Investment Committee" />
+<meta property="og:description" content="Link Excel to PowerPoint so IC deck numbers update with the model. Steps for native Paste Special links, where they break, and what an add-in changes." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://www.hackabacus.com/blog/automate-powerpoint-investment-committee" />
+<meta property="og:site_name" content="Hackabacus" />
+<meta property="og:image" content="https://www.hackabacus.com/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/page.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "url": "https://www.hackabacus.com/blog/automate-powerpoint-investment-committee",
+   "name": "How to Automate PowerPoint Decks for Investment Committee",
+   "description": "Link Excel to PowerPoint so IC deck numbers update with the model. Steps for native Paste Special links, where they break, and what an add-in changes.",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Hackabacus",
+    "url": "https://www.hackabacus.com/",
+    "logo": "https://www.hackabacus.com/logos/hackabacus-logo.svg"
+   },
+   "headline": "How to automate PowerPoint decks for investment committee meetings",
+   "author": {
+    "@type": "Person",
+    "name": "Hunter Coleman",
+    "jobTitle": "Founder, Hackabacus"
+   },
+   "mainEntityOfPage": "https://www.hackabacus.com/blog/automate-powerpoint-investment-committee",
+   "datePublished": "2026-12-27",
+   "dateModified": "2026-12-27"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.hackabacus.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://www.hackabacus.com/blog"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "How to automate PowerPoint decks for investment committee meetings",
+     "item": "https://www.hackabacus.com/blog/automate-powerpoint-investment-committee"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I link an Excel table to PowerPoint so it updates?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Save the workbook, copy the range, then in PowerPoint choose Home > Paste > Paste Special, select Paste link and Microsoft Excel Worksheet Object. Update it from File > Info > Edit Links to Files."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why did my PowerPoint link stop updating?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The usual cause is that the workbook was renamed, moved or saved as a new version, so the stored path no longer matches. Open File > Info > Edit Links to Files and use Change Source to point to the current file."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should I send an IC deck with live links in it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is safer not to. Refresh, check the numbers, save a copy, and break the links in the copy or send a PDF. Recipients then see fixed numbers and no update prompt."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Hackabacus write the whole IC deck for me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It links and refreshes Excel content, helps with formatting and checks the deck. It does not generate slides in bulk, and it does not include IC templates."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation"><div class="in">
+<a href="/"><img src="/logos/hackabacus-wordmark.svg" alt="Hackabacus home" /></a>
+<ul><li><a href="/#pricing">Pricing</a></li><li><a href="/incoming-analysts">Incoming analysts</a></li><li><a href="/students">Students</a></li><li><a href="/compare">Compare</a></li><li><a href="/docs">Docs</a></li><li><a href="/blog">Blog</a></li><li><a href="/download">Download</a></li></ul>
+</div></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog">Blog</a></nav>
+<h1>How to automate PowerPoint decks for investment committee meetings</h1>
+<p class="meta">Last updated 2026-12-27</p>
+<p class="lead">The part of an investment committee deck worth automating is the numbers. Put every figure the deck uses on one output sheet, link those ranges and charts into PowerPoint, and refresh the links when the model changes. PowerPoint can do this natively with Paste Special. The argument on each page still has to be written by a person. This guide is for the analyst who owns the model and has to keep the deck in step with it.</p>
+
+<h2>Step 1: build an output sheet for the deck</h2>
+<p>Do not link slides to calculation tabs. Those tabs change shape as the deal moves. Add one sheet to the model, called something like <code>IC_Output</code>, and lay out each table exactly as it should appear on the slide.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>IC page</th><th>Range or chart to link</th></tr></thead>
+<tbody>
+<tr><td>Transaction summary</td><td>Sources and uses, entry multiple, leverage</td></tr>
+<tr><td>Financial profile</td><td>Revenue, EBITDA and margin by year; one chart</td></tr>
+<tr><td>Returns</td><td>IRR and MOIC by case</td></tr>
+<tr><td>Sensitivities</td><td>Entry multiple against exit multiple</td></tr>
+<tr><td>Downside</td><td>Leverage, coverage and covenant headroom</td></tr>
+</tbody></table></div>
+<p>Three rules make this sheet reliable:</p>
+<ul>
+<li>Every cell is a formula pointing to the model. Nothing is typed in.</li>
+<li>Units and the case name are in the table itself, so a slide cannot lose them.</li>
+<li>A check cell at the top shows whether the model's own checks pass.</li>
+</ul>
+
+<h2>Step 2: link a table with native Paste Special</h2>
+<ol>
+<li>Save the workbook. The link stores its location.</li>
+<li>In Excel, select the range and press <kbd>Ctrl+C</kbd>.</li>
+<li>In PowerPoint, go to the slide and choose Home &gt; Paste &gt; Paste Special, or press <kbd>Ctrl+Alt+V</kbd>.</li>
+<li>Select <strong>Paste link</strong>, choose <strong>Microsoft Excel Worksheet Object</strong>, and press OK.</li>
+<li>Resize from a corner so the text does not stretch.</li>
+</ol>
+<p>For a chart, copy it in Excel and use the paste option that includes <strong>Link Data</strong>. "Use Destination Theme &amp; Link Data" takes the deck's colors. "Keep Source Formatting &amp; Link Data" keeps the workbook's.</p>
+
+<h2>Step 3: refresh and manage the links</h2>
+<p>Save the presentation, then go to File &gt; Info &gt; <strong>Edit Links to Files</strong>. From there you can update links, switch each one between automatic and manual, change its source file, or break it. The command only appears when a saved deck contains links. Microsoft documents the steps in <a href="https://support.microsoft.com/en-us/office/insert-and-update-excel-data-in-powerpoint-0690708a-5ce6-41b4-923f-11d57554138d">Insert and update Excel data in PowerPoint</a>.</p>
+<p>For IC material, manual updating is usually the better setting. You decide when the numbers move, and you can compare before and after.</p>
+
+<h2>Where native links break</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Problem</th><th>Cause</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>Links point to an old model</td><td>The file was saved as v12, but the links store v11's path</td><td>Keep one stable name for the live model and archive old copies, or use Change Source</td></tr>
+<tr><td>The table shows the wrong rows</td><td>Rows were inserted above the linked range</td><td>Use a separate output sheet and do not insert rows above linked blocks</td></tr>
+<tr><td>Colleagues see an update prompt</td><td>The deck still has links to a file they cannot reach</td><td>Send a copy with the links broken, or a PDF</td></tr>
+<tr><td>You cannot restyle one cell</td><td>A linked worksheet object is a picture of the range on the slide</td><td>Format it in Excel</td></tr>
+<tr><td>Text does not match the table</td><td>Numbers typed in titles and bullets are not linked</td><td>List them and check them by hand after each refresh</td></tr>
+</tbody></table></div>
+<p>The last row deserves the most care. A refreshed table under an old headline is worse than a table that was never refreshed, because the page now disagrees with itself. Links to files in SharePoint or OneDrive can also behave differently from links to a local folder, so test yours before the week of the meeting.</p>
+
+<h2>Step 4: use a fixed refresh routine</h2>
+<ol>
+<li>Freeze the model. Confirm that its checks pass and that the right case is selected.</li>
+<li>Save a dated copy of the deck.</li>
+<li>Update all links, then page through every slide.</li>
+<li>Tie IRR, MOIC, entry multiple, leverage and equity check back to the model.</li>
+<li>Search the deck for figures typed in text, including footnotes and the executive summary.</li>
+<li>Save a distribution copy, break its links, and export a PDF.</li>
+</ol>
+<p>Ask your associate or VP for a cut-off time after which the model does not change. If a number must move later, repeat the whole routine instead of editing one slide.</p>
+
+<h2>How Hackabacus handles the same job</h2>
+<p>Hackabacus is our product. It is a Windows add-in for Excel and PowerPoint, and linking is one of the main reasons to use it over the native method. It can:</p>
+<ul>
+<li>Export from Excel with <kbd>Ctrl+Alt+Shift+X</kbd> as a linked image, table, text or chart, or as an embedded object.</li>
+<li>Create linked PowerPoint tables that you can edit on the slide and that preserve the source formatting.</li>
+<li>Refresh all links or only the ones you select, and review them in Manage Links.</li>
+<li>Highlight linked items on the slide with <kbd>Ctrl+Shift+H</kbd>, which makes unlinked numbers easier to spot.</li>
+<li>Run Deck Check for consistency and proofing issues, and add an agenda and page references.</li>
+</ul>
+<p>It does not write your slides, generate decks in bulk, or include investment committee templates. It does not run on a Mac or in a browser. If you link two tables a quarter, native Paste Special is enough. If you refresh a long deck many times before each meeting, an add-in can save you repeated work.</p>
+<p>A linked table looks only as good as its source range, so read our <a href="/blog/excel-formatting-standards-analysts">Excel formatting standards for new analysts</a> before you build the output sheet.</p>
+<p>If you want to try it, the individual license is $14 a month for 1 PC, or $139 a year for 2 PCs. The 7-day trial starts at checkout on the <a href="/#pricing">pricing page</a>. You then <a href="/download">install the add-in</a> and activate it with the license key from checkout. Check your firm's software policy before installing any add-in on a work computer; many firms restrict them.</p>
+<p>New to the job? The <a href="/incoming-analysts">incoming analyst page</a> is a better starting point than this one.</p>
+<p><a class="btn" href="/#pricing">See the individual plan</a><a class="btn alt" href="/incoming-analysts">Guide for incoming analysts</a></p>
+<h2 id="faq">Common questions</h2>
+<h3>How do I link an Excel table to PowerPoint so it updates?</h3>
+<p>Save the workbook, copy the range, then in PowerPoint choose Home &gt; Paste &gt; Paste Special, select Paste link and Microsoft Excel Worksheet Object. Update it from File &gt; Info &gt; Edit Links to Files.</p>
+<h3>Why did my PowerPoint link stop updating?</h3>
+<p>The usual cause is that the workbook was renamed, moved or saved as a new version, so the stored path no longer matches. Open File &gt; Info &gt; Edit Links to Files and use Change Source to point to the current file.</p>
+<h3>Should I send an IC deck with live links in it?</h3>
+<p>It is safer not to. Refresh, check the numbers, save a copy, and break the links in the copy or send a PDF. Recipients then see fixed numbers and no update prompt.</p>
+<h3>Can Hackabacus write the whole IC deck for me?</h3>
+<p>No. It links and refreshes Excel content, helps with formatting and checks the deck. It does not generate slides in bulk, and it does not include IC templates.</p>
+
+</main>
+<footer class="site-footer"><div class="in">
+<div><img src="/logos/hackabacus-wordmark-light.svg" alt="Hackabacus" /><p>An Excel and PowerPoint add-in for financial modeling, for Windows.</p></div>
+<div><strong>Product</strong><ul><li><a href="/#pricing">Pricing</a></li><li><a href="/incoming-analysts">Incoming analysts</a></li><li><a href="/students">Student pricing</a></li><li><a href="/download">Download</a></li><li><a href="/changelog">Changelog</a></li><li><a href="/roadmap">Roadmap</a></li></ul></div>
+<div><strong>Compare</strong><ul><li><a href="/macabacus-alternatives">Macabacus alternatives</a></li><li><a href="/hackabacus-vs-macabacus">Hackabacus vs Macabacus</a></li><li><a href="/compare">Full comparison</a></li><li><a href="/excel-financial-modeling-software">Excel modeling software</a></li></ul></div>
+<div><strong>Help</strong><ul><li><a href="/docs">Documentation</a></li><li><a href="/installation">Installation guide</a></li><li><a href="/facts">Product facts</a></li><li><a href="/blog">Blog</a></li><li><a href="/about">About</a></li><li><a href="mailto:support@hackabacus.com">support@hackabacus.com</a></li></ul></div>
+</div><p class="copy">&copy; 2026 Hackabacus, LLC &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a></p></footer>
+</body>
+</html>

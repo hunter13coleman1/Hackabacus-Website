@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Infrastructure Financial Modeling Best Practices</title>
+<meta name="description" content="How to structure an infrastructure model: concession dates, timing flags, a worked debt sculpting example at 1.30x DSCR, and the checks to include." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://www.hackabacus.com/blog/infrastructure-financial-modeling-best-practices" />
+<meta property="og:title" content="Infrastructure Financial Modeling Best Practices" />
+<meta property="og:description" content="How to structure an infrastructure model: concession dates, timing flags, a worked debt sculpting example at 1.30x DSCR, and the checks to include." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://www.hackabacus.com/blog/infrastructure-financial-modeling-best-practices" />
+<meta property="og:site_name" content="Hackabacus" />
+<meta property="og:image" content="https://www.hackabacus.com/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/page.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "url": "https://www.hackabacus.com/blog/infrastructure-financial-modeling-best-practices",
+   "name": "Infrastructure Financial Modeling Best Practices",
+   "description": "How to structure an infrastructure model: concession dates, timing flags, a worked debt sculpting example at 1.30x DSCR, and the checks to include.",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Hackabacus",
+    "url": "https://www.hackabacus.com/",
+    "logo": "https://www.hackabacus.com/logos/hackabacus-logo.svg"
+   },
+   "headline": "Financial modeling best practices for infrastructure deals",
+   "author": {
+    "@type": "Person",
+    "name": "Hunter Coleman",
+    "jobTitle": "Founder, Hackabacus"
+   },
+   "mainEntityOfPage": "https://www.hackabacus.com/blog/infrastructure-financial-modeling-best-practices",
+   "datePublished": "2026-12-27",
+   "dateModified": "2026-12-27"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.hackabacus.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://www.hackabacus.com/blog"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Financial modeling best practices for infrastructure deals",
+     "item": "https://www.hackabacus.com/blog/infrastructure-financial-modeling-best-practices"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is debt sculpting?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Debt sculpting sets each period's debt service in proportion to that period's cash flow, so the DSCR stays at a target level. Debt service equals CFADS divided by the target DSCR."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the difference between DSCR and LLCR?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "DSCR compares one period's CFADS with that period's debt service. LLCR compares the present value of CFADS over the remaining loan life with the debt outstanding. With a constant target DSCR and discounting at the debt rate, the two are equal."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should an infrastructure model be monthly, quarterly or semi-annual?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Match the decisions the model supports. Monthly periods are common during construction, when drawdowns matter. Semi-annual or quarterly periods often suit operations, in line with debt payment dates."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does sculpted debt create a circular reference?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Debt size depends on CFADS, CFADS is after tax, and tax depends on interest, which depends on debt size. Modelers usually break the loop with a copy-paste macro or an algebraic solution instead of iterative calculation."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation"><div class="in">
+<a href="/"><img src="/logos/hackabacus-wordmark.svg" alt="Hackabacus home" /></a>
+<ul><li><a href="/#pricing">Pricing</a></li><li><a href="/incoming-analysts">Incoming analysts</a></li><li><a href="/students">Students</a></li><li><a href="/compare">Compare</a></li><li><a href="/docs">Docs</a></li><li><a href="/blog">Blog</a></li><li><a href="/download">Download</a></li></ul>
+</div></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog">Blog</a></nav>
+<h1>Financial modeling best practices for infrastructure deals</h1>
+<p class="meta">Last updated 2026-12-27</p>
+<p class="lead">A good infrastructure model does four things: it drives every row from contract dates, switches phases on and off with timing flags, sizes debt from cash flow available for debt service (CFADS), and proves itself with checks. This guide covers each one for an analyst new to project finance, with a debt sculpting example you can rebuild in a few rows.</p>
+
+<h2>Why these models differ from a corporate model</h2>
+<p>A corporate model often runs five to ten years and ends in a terminal value. A concession has a fixed end date. After it, the asset may go back to the public authority and revenue stops. Dates therefore drive value, and a construction delay changes revenue, interest during construction and debt capacity together.</p>
+
+<h2>Separate inputs, calculations and outputs</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Section</th><th>Contents</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td>Inputs</td><td>Dates, tariffs, volumes, indexation, capex, debt terms, tax</td><td>Each input appears once, with its unit and source</td></tr>
+<tr><td>Timing</td><td>Period dates, flags, day counts, indexation factors</td><td>All other sheets read time from here</td></tr>
+<tr><td>Calculations</td><td>Construction, revenue, opex, tax, debt, reserves</td><td>No typed numbers; one formula per row</td></tr>
+<tr><td>Outputs</td><td>Financial statements, ratios, returns, charts</td><td>Links only</td></tr>
+<tr><td>Checks</td><td>All tests and one master flag</td><td>Visible from every sheet</td></tr>
+</tbody></table></div>
+<p>Keep the same period in the same column on every time-based sheet. If column J is the second half of 2030 in Revenue, it should also be column J in Debt. Do not switch from monthly to annual periods partway along a row. Put a monthly construction phase on its own sheet and aggregate it with <code>SUMIFS</code>.</p>
+
+<h2>Turn concession dates into flags</h2>
+<p>A flag is a row of ones and zeros that says whether a phase is active. Later formulas multiply by the flag instead of testing dates again. Suppose period start dates are in row 7, period end dates in row 8, and inputs in column B:</p>
+<ul>
+<li>B1 and B2: construction start and end, January 1, 2027 to September 30, 2028.</li>
+<li>B3 and B4: 25 years of operations, October 1, 2028 to September 30, 2053.</li>
+</ul>
+<p>Construction flag:<br><code>=IF(AND(C$7&lt;=$B$2,C$8&gt;=$B$1),1,0)</code></p>
+<p>Operations flag:<br><code>=IF(AND(C$7&lt;=$B$4,C$8&gt;=$B$3),1,0)</code></p>
+<p>Share of the period in operation:<br><code>=MAX(0,MIN(C$8,$B$4)-MAX(C$7,$B$3)+1)/(C$8-C$7+1)</code></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Period</th><th>1H 2027</th><th>2H 2027</th><th>1H 2028</th><th>2H 2028</th><th>1H 2029</th></tr></thead>
+<tbody>
+<tr><td>Construction flag</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>Operations flag</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>Share in operation</td><td>0%</td><td>0%</td><td>0%</td><td>50%</td><td>100%</td></tr>
+</tbody></table></div>
+<p>In the second half of 2028 both flags are on, because the asset opens on October 1. The share row stops you from booking six months of revenue for 92 days of service. The same row handles the last, partial period in 2053.</p>
+
+<h2>Sculpt debt to a target DSCR</h2>
+<p>The debt service coverage ratio is <code>DSCR = CFADS / (interest + principal)</code>. Sculpting turns that around. Fix the DSCR, and solve for debt service:</p>
+<ol>
+<li>Debt service in period t = CFADS<sub>t</sub> / target DSCR.</li>
+<li>Opening debt = the sum of debt service<sub>t</sub> / (1 + r)<sup>t</sup>, where r is the interest rate per period.</li>
+<li>Interest = opening balance × r.</li>
+<li>Principal = debt service − interest.</li>
+</ol>
+<h3>Worked example</h3>
+<p>These are illustrative numbers: five annual periods, a 6.0% interest rate, a 1.30x target DSCR, and debt fully drawn at the start of year 1. Amounts are in $ millions.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Year</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+<tbody>
+<tr><td>CFADS</td><td>20.00</td><td>22.00</td><td>24.00</td><td>25.00</td><td>18.00</td></tr>
+<tr><td>Debt service (CFADS / 1.30)</td><td>15.38</td><td>16.92</td><td>18.46</td><td>19.23</td><td>13.85</td></tr>
+<tr><td>Opening debt</td><td>70.66</td><td>59.51</td><td>46.16</td><td>30.47</td><td>13.06</td></tr>
+<tr><td>Interest at 6.0%</td><td>4.24</td><td>3.57</td><td>2.77</td><td>1.83</td><td>0.78</td></tr>
+<tr><td>Principal</td><td>11.15</td><td>13.35</td><td>15.69</td><td>17.40</td><td>13.06</td></tr>
+<tr><td>Closing debt</td><td>59.51</td><td>46.16</td><td>30.47</td><td>13.06</td><td>0.00</td></tr>
+<tr><td>DSCR</td><td>1.30x</td><td>1.30x</td><td>1.30x</td><td>1.30x</td><td>1.30x</td></tr>
+</tbody></table></div>
+<p>Small differences are rounding. Debt capacity is $70.66 million, and the loan is repaid exactly in year 5. In Excel, with debt service in C5:G5 and the interest rate in a cell named <code>Rate</code>, the opening balance is <code>=NPV(Rate,C5:G5)</code>. If the rate changes over time, build a cumulative discount factor row and use <code>SUMPRODUCT</code>.</p>
+<h3>What sculpting changes</h3>
+<p>Repay the same $70.66 million in level payments and debt service is $16.77 million a year. The DSCR would then run from 1.49x in year 4 down to 1.07x in year 5. If level payments had to keep at least 1.30x in every year, year 5 would limit debt service to $13.85 million, and debt to $58.33 million. Sculpting supports $12.33 million more debt from the same cash flow at the same minimum ratio.</p>
+<h3>When another limit applies</h3>
+<p>Lenders may also cap debt as a share of project cost. If the cap is lower than the sculpted amount, use the cap and solve for the DSCR: present value of CFADS divided by debt. Here that present value is $91.85 million, so a $65.00 million cap would give a sculpted DSCR of 1.41x.</p>
+<p>Leave a tail as well: a period after the final repayment when the concession still earns revenue. Final maturity on the last day of a concession gives lenders no time to recover from a shortfall.</p>
+
+<h2>Checks to include</h2>
+<ul>
+<li>Sources equal uses in every construction period, not just in total.</li>
+<li>The balance sheet balances in every period.</li>
+<li>Debt is zero at final maturity and never negative.</li>
+<li>Recalculated DSCR equals the target in every sculpted period.</li>
+<li>LLCR equals the target DSCR when a constant target is used and CFADS is discounted at the debt rate.</li>
+<li>The operations share, multiplied by days and summed, equals the days in the concession.</li>
+<li>No revenue after the concession ends, and no distributions when a lock-up test fails.</li>
+<li>If a macro breaks a circular loop, the pasted values equal the live values.</li>
+</ul>
+<p>Have each check return 0 for pass and 1 for fail. Add them up in one master cell and show it at the top of every sheet. For a public reference on model structure and timing flags, see the FAST Standard, a published set of spreadsheet modeling rules with a section on timing flags.</p>
+
+<h2>Where Hackabacus fits</h2>
+<p>Hackabacus is our Windows add-in for Excel and PowerPoint. It does not build a project finance model or sculpt debt. It helps with review: Uniformulas highlights one-off formulas that break a row's pattern, AutoColor separates inputs, formulas and links, and Model Check (<kbd>Ctrl+Q</kbd>) helps you audit the workbook. Those are helpful on long timelines, where one overwritten cell is easy to miss. You can do the same review by hand with Go To Special and patience. For color, sign and print rules, see our <a href="/blog/lbo-model-formatting-guide">LBO model formatting guide</a>; most of it applies here too.</p>
+<p>If you want to try it, the individual license is $14 a month for 1 PC, or $139 a year for 2 PCs. The 7-day trial starts at checkout on the <a href="/#pricing">pricing page</a>. You then <a href="/download">install the add-in</a> and activate it with the license key from checkout. Check your firm's software policy before installing any add-in on a work computer; many firms restrict them.</p>
+<p>If you are about to start your first analyst job, see our <a href="/incoming-analysts">page for incoming analysts</a>.</p>
+<p><a class="btn" href="/#pricing">See the individual plan</a><a class="btn alt" href="/incoming-analysts">Guide for incoming analysts</a></p>
+<h2 id="faq">Common questions</h2>
+<h3>What is debt sculpting?</h3>
+<p>Debt sculpting sets each period&#x27;s debt service in proportion to that period&#x27;s cash flow, so the DSCR stays at a target level. Debt service equals CFADS divided by the target DSCR.</p>
+<h3>What is the difference between DSCR and LLCR?</h3>
+<p>DSCR compares one period&#x27;s CFADS with that period&#x27;s debt service. LLCR compares the present value of CFADS over the remaining loan life with the debt outstanding. With a constant target DSCR and discounting at the debt rate, the two are equal.</p>
+<h3>Should an infrastructure model be monthly, quarterly or semi-annual?</h3>
+<p>Match the decisions the model supports. Monthly periods are common during construction, when drawdowns matter. Semi-annual or quarterly periods often suit operations, in line with debt payment dates.</p>
+<h3>Why does sculpted debt create a circular reference?</h3>
+<p>Debt size depends on CFADS, CFADS is after tax, and tax depends on interest, which depends on debt size. Modelers usually break the loop with a copy-paste macro or an algebraic solution instead of iterative calculation.</p>
+
+</main>
+<footer class="site-footer"><div class="in">
+<div><img src="/logos/hackabacus-wordmark-light.svg" alt="Hackabacus" /><p>An Excel and PowerPoint add-in for financial modeling, for Windows.</p></div>
+<div><strong>Product</strong><ul><li><a href="/#pricing">Pricing</a></li><li><a href="/incoming-analysts">Incoming analysts</a></li><li><a href="/students">Student pricing</a></li><li><a href="/download">Download</a></li><li><a href="/changelog">Changelog</a></li><li><a href="/roadmap">Roadmap</a></li></ul></div>
+<div><strong>Compare</strong><ul><li><a href="/macabacus-alternatives">Macabacus alternatives</a></li><li><a href="/hackabacus-vs-macabacus">Hackabacus vs Macabacus</a></li><li><a href="/compare">Full comparison</a></li><li><a href="/excel-financial-modeling-software">Excel modeling software</a></li></ul></div>
+<div><strong>Help</strong><ul><li><a href="/docs">Documentation</a></li><li><a href="/installation">Installation guide</a></li><li><a href="/facts">Product facts</a></li><li><a href="/blog">Blog</a></li><li><a href="/about">About</a></li><li><a href="mailto:support@hackabacus.com">support@hackabacus.com</a></li></ul></div>
+</div><p class="copy">&copy; 2026 Hackabacus, LLC &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a></p></footer>
+</body>
+</html>

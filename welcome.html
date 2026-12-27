@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Hackabacus license</title>
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <style>
+    @font-face { font-family: 'Suisse Intl Trial'; src: url('/fonts/SuisseIntlTrial-Medium.otf') format('opentype'); font-weight: 500; font-display: swap; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'IBM Plex Sans', 'Inter', -apple-system, sans-serif; background: #FAF9F7; color: #1A1815; line-height: 1.6; }
+    main { max-width: 600px; margin: 0 auto; padding: 96px 24px; }
+    h1 { font-family: 'Suisse Intl Trial', 'Inter', sans-serif; font-weight: 500; font-size: 36px; line-height: 1.2; margin-bottom: 16px; }
+    .key { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: #F5F3EE; border: 1px solid #E8E4DD; border-radius: 8px; padding: 16px; margin: 24px 0; }
+    .key[hidden] { display: none; }
+    code { flex: 1 1 260px; font-size: 15px; overflow-wrap: anywhere; }
+    button { font: inherit; font-size: 14px; background: #1A1815; color: #fff; border: 0; border-radius: 6px; padding: 8px 16px; cursor: pointer; }
+    ol { padding-left: 20px; } li { margin: 8px 0; } a { color: #8B7355; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Thanks for buying Hackabacus.</h1>
+    <p id="status" role="status">Getting your license key&hellip;</p>
+    <div class="key" id="keyBox" hidden><code id="key"></code><button id="copy" type="button">Copy</button></div>
+    <ol>
+      <li><a href="/download">Download and install Hackabacus</a>.</li>
+      <li>Open Excel or PowerPoint and go to the Hackabacus tab.</li>
+      <li>Click <strong>Activate</strong> and paste your key.</li>
+    </ol>
+  </main>
+  <script>
+    (async () => {
+      const status = document.getElementById('status');
+      const sessionId = new URLSearchParams(location.search).get('session_id') || '';
+      for (let attempt = 0; sessionId && attempt < 10; attempt++) {
+        try {
+          const res = await fetch('/api/checkout/license?session_id=' + encodeURIComponent(sessionId));
+          const data = await res.json();
+          if (data.license_key) {
+            document.getElementById('key').textContent = data.license_key;
+            document.getElementById('keyBox').hidden = false;
+            status.textContent = 'Here is your license key. We are emailing you a copy too.';
+            document.getElementById('copy').addEventListener('click', async (e) => {
+              await navigator.clipboard.writeText(data.license_key);
+              e.target.textContent = 'Copied';
+            });
+            return;
+          }
+          if (res.status === 400) break;
+        } catch (err) { /* try again */ }
+        await new Promise((r) => setTimeout(r, 2000));
+      }
+      status.textContent = 'We could not show your key here. Check your email, or write to hunter@hackabacus.com and we will send it.';
+    })();
+  </script>
+</body>
+</html>
