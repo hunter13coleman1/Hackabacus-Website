@@ -3918,6 +3918,7 @@
 
     // Team checkout links per mode (placeholder IDs — replace with real ones)
     let currentPricingMode = 'annual';
+    let stripeCheckout = false; // set below once the server says Stripe is live
     const teamLsLinks = {
       monthly: 'https://hackabacus.lemonsqueezy.com/checkout/buy/15cd92ae-c9e4-4094-96af-3f7eec476ed1?embed=1',
       annual:  'https://hackabacus.lemonsqueezy.com/checkout/buy/2cf6afa4-71fe-493c-abd1-4ae6ad643fc6?embed=1'
@@ -3928,6 +3929,10 @@
       const seatSelect = document.getElementById('seatCount');
       if (!teamBtn || !seatSelect) return;
       const qty = seatSelect.value;
+      if (stripeCheckout) {
+        teamBtn.href = '/api/checkout?plan=team-' + (currentPricingMode === 'annual' ? 'annual' : 'monthly') + '&seats=' + qty;
+        return;
+      }
       const baseUrl = teamLsLinks[currentPricingMode] || teamLsLinks.monthly;
       teamBtn.href = baseUrl + '&quantity=' + qty;
     }
@@ -3964,7 +3969,7 @@
         annual:    'https://hackabacus.lemonsqueezy.com/checkout/buy/dd118cf7-0ee6-45a6-ac0c-8cbecb82a97b?embed=1',
         perpetual: 'https://hackabacus.lemonsqueezy.com/checkout/buy/f4d56927-2268-4d85-bd5f-17c53477ce8d?embed=1'
       };
-      if (indBtn) indBtn.href = lsLinks[mode];
+      if (indBtn) indBtn.href = stripeCheckout ? '/api/checkout?plan=individual-' + mode : lsLinks[mode];
 
       // Update Team subscribe link for Lemon Squeezy (with seat quantity)
       currentPricingMode = mode;
@@ -3999,6 +4004,19 @@
         }
       }
     }
+
+    // Move the buttons from Lemon Squeezy to Stripe when CHECKOUT_PROVIDER=stripe is set in Vercel
+    fetch('/api/checkout').then(r => r.json()).then(({ provider }) => {
+      if (provider !== 'stripe') return;
+      stripeCheckout = true;
+      ['indSubscribeBtn', 'teamSubscribeBtn'].forEach(id => {
+        const old = document.getElementById(id);
+        const btn = old.cloneNode(true); // a clone drops the overlay handler lemon.js attached
+        btn.classList.remove('lemonsqueezy-button');
+        old.replaceWith(btn);
+      });
+      setPricing(currentPricingMode);
+    }).catch(() => {}); // keep the Lemon Squeezy links
 
     function animatePrice(el, target) {
       const start = parseInt(el.textContent);
