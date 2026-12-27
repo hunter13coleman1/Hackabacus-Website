@@ -1,5 +1,5 @@
-docs/
-test/
-scripts/
-db/
-.github/
+/ops/
+/test/
+/scripts/
+/db/
+/.github/
