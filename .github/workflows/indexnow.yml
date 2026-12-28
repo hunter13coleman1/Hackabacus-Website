@@ -1,0 +1,29 @@
+name: Notify search engines
+
+on:
+  push:
+    branches: [main]
+    paths: ['**.html']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Submit changed pages
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- '*.html' | xargs -r node scripts/indexnow.mjs
+      - name: Submit every page
+        if: github.event_name == 'workflow_dispatch'
+        run: node scripts/indexnow.mjs --all
