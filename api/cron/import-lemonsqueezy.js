@@ -1,16 +1,10 @@
-import { timingSafeEqual } from 'node:crypto';
-import { json } from '../_lib/http.js';
+import { isCronRequest, json } from '../_lib/http.js';
 import { runImport, setupDatabase } from '../_lib/import.js';
 import { lemonSqueezyIsLive } from '../_lib/lemonsqueezy.js';
 
-// Runs daily (see vercel.json) until the shutdown. Vercel sends CRON_SECRET with each run.
+// Runs daily (see vercel.json) until the shutdown.
 export async function GET(request) {
-  const secret = process.env.CRON_SECRET;
-  const given = Buffer.from(request.headers.get('authorization') || '');
-  const expected = Buffer.from(`Bearer ${secret}`);
-  if (!secret || given.length !== expected.length || !timingSafeEqual(given, expected)) {
-    return json({ error: 'Not allowed.' }, 401);
-  }
+  if (!isCronRequest(request)) return json({ error: 'Not allowed.' }, 401);
 
   if (!lemonSqueezyIsLive()) return json({ skipped: 'Lemon Squeezy has shut down.' });
 
