@@ -50,8 +50,11 @@ Until March 31 the server checks imported keys with Lemon Squeezy, so old and ne
 
 ## Step 3: Stripe checkout (start by mid-January)
 
-1. Set up Stripe Managed Payments from <https://app.lemonsqueezy.com/migration>.
-2. In Stripe **test mode**, run `STRIPE_SECRET_KEY=sk_test_... npm run stripe:setup` to create the prices.
+1. Set up Stripe Managed Payments from <https://app.lemonsqueezy.com/migration>. When asked for an account, create a
+   new one. It copies the products and discounts into a sandbox, but not customers or subscriptions.
+2. In that **sandbox**, run `STRIPE_SECRET_KEY=sk_test_... npm run stripe:setup`. It links the copied products to the
+   website and creates the student coupon. `CHECK BY HAND` means a copied price does not match `api/_lib/plans.js`.
+   When you go live, copy the products into the live account first, then run it with the live key.
 3. Add a webhook to `https://www.hackabacus.com/api/webhooks/stripe` with these events:
    `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `customer.subscription.updated`,
    `customer.subscription.deleted`, `customer.subscription.paused`, `customer.subscription.resumed`, `charge.refunded`.
@@ -62,7 +65,7 @@ Until March 31 the server checks imported keys with Lemon Squeezy, so old and ne
    plan with it. Check that the total is half price, the second use is refused, and it does not work on Team plans.
 6. Repeat with live keys in **Production**, set `CHECKOUT_PROVIDER=stripe` and redeploy. The pricing buttons
    switch over. Remove the variable and redeploy to switch back.
-7. Recreate any discount codes in Stripe. Student codes are automatic, see below.
+7. Check the discount codes Lemon Squeezy copied to Stripe: they keep their old limits. Student codes are automatic, see below.
 
 ## Step 4: Move existing subscriptions
 
