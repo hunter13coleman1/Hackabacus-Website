@@ -67,7 +67,7 @@ export async function fulfillCheckout(sessionId) {
     `insert into licenses (key, source, plan, activation_limit, customer_name, customer_email, stripe_customer_id,
                            stripe_subscription_id, stripe_payment_intent_id, stripe_checkout_session_id)
      values ($1, 'stripe', $2, $3, $4, $5, $6, $7, $8, $9)
-     on conflict (stripe_checkout_session_id) do nothing`,
+     on conflict do nothing`,
     [newLicenseKey(), session.metadata.plan, plan.activations * quantity,
       session.customer_details?.name ?? null, session.customer_details?.email ?? null,
       idOf(session.customer), idOf(session.subscription), idOf(session.payment_intent), session.id]);

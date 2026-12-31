@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Resend My Hackabacus License Key</title>
+<meta name="description" content="Lost your Hackabacus license key? Enter the email address you bought it with and we will send the key to that address." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://www.hackabacus.com/resend-key" />
+<meta property="og:title" content="Resend My Hackabacus License Key" />
+<meta property="og:description" content="Lost your Hackabacus license key? Enter the email address you bought it with and we will send the key to that address." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.hackabacus.com/resend-key" />
+<meta property="og:site_name" content="Hackabacus" />
+<meta property="og:image" content="https://www.hackabacus.com/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/page.css" />
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation"><div class="in">
+<a href="/"><img src="/logos/hackabacus-wordmark.svg" alt="Hackabacus home" /></a>
+<ul><li><a href="/#pricing">Pricing</a></li><li><a href="/incoming-analysts">Incoming analysts</a></li><li><a href="/students">Students</a></li><li><a href="/compare">Compare</a></li><li><a href="/docs">Docs</a></li><li><a href="/blog">Blog</a></li><li><a href="/download">Download</a></li></ul>
+</div></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a></nav>
+<h1>Resend my license key</h1>
+<p class="lead">Enter the email address you bought Hackabacus with. We will send your license key to that address.</p>
+<div id="resend" hidden>
+<form class="field-row" id="resendForm">
+<label for="resendEmail">Email address</label>
+<input id="resendEmail" name="email" type="email" autocomplete="email" required placeholder="you@company.com" />
+<button class="btn" type="submit">Email my key</button>
+</form>
+<p id="resendStatus" role="status"></p>
+</div>
+<div class="note" id="resendHelp"><p>Email <a href="mailto:support@hackabacus.com?subject=License%20key%20request">support@hackabacus.com</a> from the address you bought Hackabacus with, and we will send your key.</p></div>
+<h2>Other places to look</h2>
+<ul>
+<li><strong>Your purchase email.</strong> Your key was in the email you got after checkout. If you bought before 2027, it may have come from Lemon Squeezy.</li>
+<li><strong>Whoever manages your team&#x27;s license.</strong> Team keys are sent to the person who paid.</li>
+</ul>
+<p>Have your key? See <a href="/docs/activation">how to activate it</a>.</p>
+<noscript><p>This form needs JavaScript. You can email support@hackabacus.com instead.</p></noscript>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  // The form appears once email sending is set up; until then the support address stays.
+  fetch('/api/licenses/resend').then((r) => r.json()).then(({ available }) => {
+    $('resend').hidden = !available;
+    $('resendHelp').hidden = available;
+  }).catch(() => {});
+  $('resendForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = e.target.querySelector('button'), status = $('resendStatus');
+    button.disabled = true;
+    status.textContent = 'Sending\u2026';
+    try {
+      const res = await fetch('/api/licenses/resend', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: $('resendEmail').value }),
+      });
+      const data = await res.json();
+      status.textContent = res.ok
+        ? 'If that address has a license, the key will arrive in a few minutes. Check your spam folder too. We send it at most once an hour. Nothing there? You may have used another address, or email support@hackabacus.com.'
+        : data.error;
+    } catch {
+      status.textContent = 'We could not reach the server. Try again, or email support@hackabacus.com.';
+    }
+    button.disabled = false;
+  });
+})();
+</script>
+
+</main>
+<footer class="site-footer"><div class="in">
+<div><img src="/logos/hackabacus-wordmark-light.svg" alt="Hackabacus" /><p>An Excel and PowerPoint add-in for financial modeling, for Windows.</p></div>
+<div><strong>Product</strong><ul><li><a href="/#pricing">Pricing</a></li><li><a href="/incoming-analysts">Incoming analysts</a></li><li><a href="/students">Student pricing</a></li><li><a href="/download">Download</a></li><li><a href="/changelog">Changelog</a></li><li><a href="/roadmap">Roadmap</a></li></ul></div>
+<div><strong>Compare</strong><ul><li><a href="/macabacus-alternatives">Macabacus alternatives</a></li><li><a href="/hackabacus-vs-macabacus">Hackabacus vs Macabacus</a></li><li><a href="/compare">Full comparison</a></li><li><a href="/excel-financial-modeling-software">Excel modeling software</a></li></ul></div>
+<div><strong>Help</strong><ul><li><a href="/docs">Documentation</a></li><li><a href="/installation">Installation guide</a></li><li><a href="/facts">Product facts</a></li><li><a href="/blog">Blog</a></li><li><a href="/about">About</a></li><li><a href="mailto:support@hackabacus.com">support@hackabacus.com</a></li></ul></div>
+</div><p class="copy">&copy; 2026 Hackabacus, LLC &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/cookies">Cookies</a></p></footer>
+</body>
+</html>

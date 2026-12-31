@@ -74,6 +74,11 @@ Until March 31 the server checks imported keys with Lemon Squeezy, so old and ne
 3. Subscriptions that never moved stay licensed until 14 days after their next renewal date.
    Use `npm run licenses -- extend <key> <date>` for anyone who should keep access.
 
+## Lost license keys
+
+`/resend-key` emails a customer their keys, only to the address on the license, at most once an hour. The form
+appears when `RESEND_API_KEY` is set (it does not need Stripe); before that the page tells customers to email support.
+
 ## Student codes
 
 `/students` emails a one-use, 50% off code to any .edu address (`api/students`, `api/_lib/students.js`). The form
