@@ -38,6 +38,7 @@ function summarize(report) {
   return {
     licenses: report.length,
     saved: report.filter((r) => r.result === 'saved').length,
+    withLocation: report.filter((r) => r.location).length,
     machines: report.reduce((n, r) => n + r.active, 0),
     computersAllowed, // { product: { limit: number of licenses } }
   };

@@ -2,7 +2,7 @@
 // Safe to run repeatedly: licenses that already moved to Stripe or manual control are left alone.
 import { readFile } from 'node:fs/promises';
 import { query, transaction } from './db.js';
-import { normalizeKey, paidThrough, upsertActivation } from './licenses.js';
+import { normalizeKey, paidThrough, saveLocation, upsertActivation } from './licenses.js';
 import { STORE_ID } from './plans.js';
 
 /** Create any missing tables. */
@@ -39,16 +39,23 @@ async function refuseIfWiped(keys, instances) {
 
 export async function runImport({ apply }) {
   const storeFilter = { 'filter[store_id]': STORE_ID };
-  const [keys, instances, subscriptions, orders] = await Promise.all([
+  const [keys, instances, subscriptions, orders, customers] = await Promise.all([
     fetchAll('license-keys', storeFilter),
     fetchAll('license-key-instances'),
     fetchAll('subscriptions', storeFilter),
     fetchAll('orders', storeFilter),
+    // Location is nice to have: failing to get it must not stop the licenses from being copied.
+    fetchAll('customers', storeFilter).catch((err) => {
+      console.error('Customer locations skipped', err.message);
+      return [];
+    }),
   ]);
   if (apply) await refuseIfWiped(keys, instances);
 
   const subByOrder = new Map(subscriptions.map((s) => [s.attributes.order_id, s]));
   const orderById = new Map(orders.map((o) => [Number(o.id), o]));
+
+  const customerById = new Map(customers.map((c) => [Number(c.id), c.attributes]));
 
   const report = [];
   for (const { id, attributes: a } of keys) {
@@ -61,6 +68,8 @@ export async function runImport({ apply }) {
       limit: a.activation_limit || null,
       expires: a.expires_at ? new Date(a.expires_at) : paidThrough(sub?.attributes),
     };
+
+    const { city, region, country } = customerById.get(Number(a.customer_id)) ?? {};
 
     let result = 'preview';
     if (apply) {
@@ -78,6 +87,7 @@ export async function runImport({ apply }) {
            returning id`,
           [license.key, license.status, license.limit, license.expires, a.user_name || null, a.user_email || null,
             a.order_id, sub ? Number(sub.id) : null, a.product_id, a.created_at]);
+        await saveLocation(license.key, { city, region, country }, db);
         if (!rows.length) return 'kept (not Lemon Squeezy)';
         for (const m of machines) {
           await upsertActivation(rows[0].id, m.attributes.identifier, m.attributes.name, m.attributes.created_at, db);
@@ -93,6 +103,7 @@ export async function runImport({ apply }) {
       key: `...${license.key.slice(-6)}`,
       email: a.user_email,
       product: [item?.product_name, item?.variant_name].filter(Boolean).join(' / ') || a.product_id,
+      location: [city, region, country].filter(Boolean).join(', '),
       status: license.status,
       limit: license.limit ?? 'unlimited',
       active: machines.length,

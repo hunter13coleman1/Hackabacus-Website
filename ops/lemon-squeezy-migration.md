@@ -89,6 +89,17 @@ renewals stop on March 31, 2027 for anyone not moved
 3. Subscriptions that never moved stay licensed until 14 days after their next renewal date.
    Use `npm run licenses -- extend <key> <date>` for anyone who should keep access.
 
+## Customer locations
+
+Each license stores the customer's billing city, region and country. The daily import fills them in from Lemon Squeezy,
+existing customers included, and Stripe purchases save them at checkout. Often only the country is known. To list
+them, open the database in Vercel (**Storage**), then run this in Neon's SQL editor:
+
+```
+select customer_name, customer_email, customer_city, customer_region, customer_country
+  from licenses order by created_at desc;
+```
+
 ## Lost license keys
 
 `/resend-key` emails a customer their keys, only to the address on the license, at most once an hour. The form

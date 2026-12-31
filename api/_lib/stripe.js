@@ -1,7 +1,7 @@
 import Stripe from 'stripe';
 import { query } from './db.js';
 import { sendLicenseEmail } from './email.js';
-import { newLicenseKey } from './licenses.js';
+import { newLicenseKey, saveLocation } from './licenses.js';
 import { getPlan, isIndividual, lookupKey } from './plans.js';
 
 let client;
@@ -71,7 +71,13 @@ export async function fulfillCheckout(sessionId) {
     [newLicenseKey(), session.metadata.plan, plan.activations * quantity,
       session.customer_details?.name ?? null, session.customer_details?.email ?? null,
       idOf(session.customer), idOf(session.subscription), idOf(session.payment_intent), session.id]);
-  return licenseForSession(sessionId);
+  const license = await licenseForSession(sessionId);
+
+  // Never let a missing location cost a buyer their key.
+  const { city, state, country } = session.customer_details?.address ?? {};
+  await saveLocation(license.key, { city, region: state, country })
+    .catch((err) => console.error('Customer location not saved', err.message));
+  return license;
 }
 
 const licenseForSession = async (sessionId) =>

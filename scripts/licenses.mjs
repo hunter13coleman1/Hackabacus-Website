@@ -79,7 +79,9 @@ if (process.argv[1]?.endsWith('licenses.mjs')) {
   try {
     const rows = await run(process.argv.slice(2));
     console.table(rows.map((r) => ({
-      key: r.key, email: r.customer_email, plan: r.plan, source: r.source, status: r.status,
+      key: r.key, email: r.customer_email,
+      location: [r.customer_city, r.customer_region, r.customer_country].filter(Boolean).join(', '),
+      plan: r.plan, source: r.source, status: r.status,
       machines: `${r.machines ?? '-'} / ${r.activation_limit ?? 'unlimited'}`,
       expires: r.expires_at?.toISOString().slice(0, 10) ?? 'never',
     })));

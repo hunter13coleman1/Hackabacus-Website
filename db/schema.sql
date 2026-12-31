@@ -29,6 +29,11 @@ create table if not exists licenses (
 -- When the customer was emailed to install the version that works after Lemon Squeezy.
 alter table licenses add column if not exists update_emailed_at timestamptz;
 
+-- Billing location from Lemon Squeezy or Stripe. Often only the country is known.
+alter table licenses add column if not exists customer_city text;
+alter table licenses add column if not exists customer_region text;
+alter table licenses add column if not exists customer_country text; -- two-letter code
+
 create index if not exists licenses_email_idx on licenses (lower(customer_email));
 create index if not exists licenses_ls_subscription_idx on licenses (ls_subscription_id);
 create index if not exists licenses_ls_order_idx on licenses (ls_order_id);
