@@ -12,7 +12,7 @@
   "rewrites": [
     {
       "source": "/download/windows",
-      "destination": "https://zqfgy3elexr444hc.public.blob.vercel-storage.com/Hackabacus%20v_1.4.8.msi"
+      "destination": "https://zqfgy3elexr444hc.public.blob.vercel-storage.com/Hackabacus%20v_1.4.9.msi"
     }
   ],
   "headers": [
