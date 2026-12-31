@@ -79,7 +79,7 @@ const updateEmail = (rows) => ({
     'You should stay activated. If Hackabacus ever asks for a license key, open the Hackabacus tab, click Activate, and paste this:',
     ...rows.map((l) => l.key),
     'If other people use this key, please forward this email to them.',
-    'Your key still works, and you don\'t need to buy anything to update. Any trouble at all? Just reply and I will sort it out.',
+    'The update is free and your key stays the same.',
     'Hunter, Hackabacus',
   ],
   code: rows.map((l) => l.key),
