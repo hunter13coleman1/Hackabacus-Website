@@ -31,7 +31,7 @@ function fakeStripe({ session, subscription } = {}) {
       retrieve: async () => ({
         id: SESSION, status: 'complete', payment_status: 'no_payment_required', metadata: { plan: 'individual-annual' },
         customer: 'cus_1', subscription: 'sub_1', payment_intent: null,
-        customer_details: { name: 'New Buyer', email: 'new@example.com' }, line_items: { data: [{ quantity: 1 }] }, ...session }),
+        customer_details: { name: 'New Buyer', email: 'new@example.com', address: { city: 'Austin', state: 'TX', country: 'US' } }, line_items: { data: [{ quantity: 1 }] }, ...session }),
     } },
     subscriptions: { retrieve: async (id) => ({ id, status: 'active', items: { data: [{ quantity: 1 }] }, ...subscription }) },
   });
@@ -79,8 +79,22 @@ test('a purchase makes one license and one email, however often Stripe repeats i
   assert.equal(rows.length, 1);
   assert.equal(rows[0].activation_limit, 2);
   assert.equal(outside.calls.length, 1);
+  assert.deepEqual([rows[0].customer_city, rows[0].customer_region, rows[0].customer_country], ['Austin', 'TX', 'US']);
   const page = await (await checkoutLicense(new Request(`https://x/api?session_id=${SESSION}`))).json();
   assert.equal(page.license_key, rows[0].key);
+});
+
+test('a purchase still gets its key when the location cannot be saved', async () => {
+  fakeStripe();
+  outside.handler = () => Response.json({ id: 'email_1' });
+  await query('alter table licenses rename column customer_city to missing');
+  try {
+    assert.equal(await sendStripe('checkout.session.completed', { id: SESSION }), 200);
+  } finally {
+    await query('alter table licenses rename column missing to customer_city');
+  }
+  assert.equal((await query('select 1 from licenses')).rowCount, 1);
+  assert.equal(outside.calls.length, 1);
 });
 
 test('a failed email is retried on the next webhook delivery', async () => {
@@ -134,12 +148,13 @@ test('a migrated subscription follows Stripe even if Lemon Squeezy then reports 
 test('import previews, saves, can be repeated, and leaves migrated licenses alone', async () => {
   const future = '2027-08-10T14:50:39.000000Z';
   const OTHER = 'BBBBBBBB-0000-4000-8000-000000000002';
-  const lk = (id, key, order_id) => ({ id, attributes: { key, order_id, product_id: 9, user_name: 'A', user_email: 'a@example.com', activation_limit: 2, status: 'active', disabled: false, expires_at: null, created_at: '2026-08-10T00:00:00Z' } });
+  const lk = (id, key, order_id) => ({ id, attributes: { key, order_id, customer_id: Number(id), product_id: 9, user_name: 'A', user_email: 'a@example.com', activation_limit: 2, status: 'active', disabled: false, expires_at: null, created_at: '2026-08-10T00:00:00Z' } });
   const data = {
     'license-keys': [[lk('1', KEY, 7)], [lk('2', OTHER, 8)]], // two pages
     'license-key-instances': [[{ id: '1', attributes: { license_key_id: 1, identifier: 'machine-1', name: 'PC', created_at: future } }]],
     subscriptions: [[{ id: '55', attributes: { order_id: 7, status: 'active', renews_at: future, ends_at: null } }]],
     orders: [[{ id: '7', attributes: { first_order_item: { product_name: 'Hackabacus', variant_name: 'Monthly' } } }]],
+    customers: [[{ id: '1', attributes: { city: 'Austin', region: 'TX', country: 'US' } }, { id: '2', attributes: { city: null, region: null, country: 'GB' } }]],
   };
   outside.handler = (url) => {
     const { pathname, searchParams } = new URL(url);
@@ -157,6 +172,16 @@ test('import previews, saves, can be repeated, and leaves migrated licenses alon
   assert.equal(sub.expires_at.toISOString().slice(0, 10), '2027-08-24');
   assert.equal((await getLicense(OTHER)).expires_at, null);
   assert.equal((await post(validate, { license_key: KEY, instance_id: 'machine-1' })).body.valid, true);
+
+  const location = async (key) => {
+    const l = await getLicense(key);
+    return [l.customer_city, l.customer_region, l.customer_country];
+  };
+  assert.deepEqual(await location(KEY), ['Austin', 'TX', 'US']);
+  assert.deepEqual(await location(OTHER), [null, null, 'GB']);
+  delete data.customers; // customer list unavailable: licenses still import and locations stay
+  assert.equal((await runImport({ apply: true })).filter((r) => r.result === 'saved').length, 2);
+  assert.deepEqual(await location(KEY), ['Austin', 'TX', 'US']);
 
   await admin(['link', KEY, 'sub_77']);
   assert.match((await runImport({ apply: true }))[0].result, /kept/);
@@ -195,7 +220,7 @@ test('the daily import sets up the tables, reports totals only, and stops at the
     await query('drop table activations, licenses');
     const { status, body } = await run('a-long-random-secret');
     assert.equal(status, 200);
-    assert.deepEqual(body, { licenses: 1, saved: 1, machines: 1, computersAllowed: { 'Hackabacus / Annual': { 2: 1 } } });
+    assert.deepEqual(body, { licenses: 1, saved: 1, withLocation: 0, machines: 1, computersAllowed: { 'Hackabacus / Annual': { 2: 1 } } });
 
     machines = []; // Lemon Squeezy half broken: nobody may lose their activation
     assert.equal((await run('a-long-random-secret')).status, 500);

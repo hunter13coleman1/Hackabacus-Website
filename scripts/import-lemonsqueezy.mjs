@@ -2,9 +2,10 @@
 // Prints a preview by default; add --apply to save.
 // Usage: LEMONSQUEEZY_API_KEY=... DATABASE_URL=... npm run ls:import -- --apply
 import { closePool, query } from '../api/_lib/db.js';
-import { runImport } from '../api/_lib/import.js';
+import { runImport, setupDatabase } from '../api/_lib/import.js';
 
 const apply = process.argv.includes('--apply');
+if (apply) await setupDatabase();
 console.table((await runImport({ apply })).map(({ limit, active, ...row }) => row));
 if (apply) {
   const { rows } = await query('select count(*) as licenses from licenses');

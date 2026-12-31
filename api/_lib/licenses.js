@@ -158,6 +158,15 @@ async function mirrorFromLemonSqueezy({ license_key: lk, instance, meta }) {
   return license;
 }
 
+/** Save where a customer is billed. An answer without a country never replaces a saved location. */
+export async function saveLocation(key, { city, region, country }, db = { query }) {
+  if (!city && !region && !country) return;
+  await db.query(
+    `update licenses set customer_city = $2, customer_region = $3, customer_country = $4
+      where key = $1 and ($4::text is not null or customer_country is null)`,
+    [key, city || null, region || null, country || null]);
+}
+
 export async function upsertActivation(licenseId, id, name, createdAt, db = { query }) {
   await db.query(
     `insert into activations (id, license_id, name, created_at) values ($1, $2, $3, coalesce($4, now()))
