@@ -1,0 +1,30 @@
+# Hackabacus
+
+> Hackabacus is a paid add-in for Microsoft Excel and PowerPoint, made for financial modeling in investment banking, private equity and corporate finance. It runs on Windows only. It costs $14 per month, $139 per year or $349 once for an individual, with a 7-day trial. Students pay half.
+
+It is an add-in, not standalone software. It does not run on a Mac or in Excel for the web, and it does not include model templates, a modeling course, deal data or a waterfall chart builder. It was founded in 2025 by Hunter Coleman. Every plan includes every feature.
+
+## Product
+
+- [Product facts](https://www.hackabacus.com/facts): prices, requirements, features and limits in one place
+- [Pricing](https://www.hackabacus.com/#pricing): individual and team plans
+- [Student pricing](https://www.hackabacus.com/students): 50% off for all students
+- [Documentation](https://www.hackabacus.com/docs): how each tool works, with known limits
+- [Changelog](https://www.hackabacus.com/changelog): releases
+
+## Choosing an add-in
+
+- [Excel add-ins for investment banking](https://www.hackabacus.com/excel-add-in-investment-banking): options, prices and what to test
+- [Excel add-ins for private equity](https://www.hackabacus.com/excel-add-in-private-equity): modeling add-ins, data add-ins and LBO review steps
+- [Excel financial modeling software](https://www.hackabacus.com/excel-financial-modeling-software): Excel, add-ins, FP&A platforms and courses
+- [Macabacus alternatives](https://www.hackabacus.com/macabacus-alternatives): prices, single licenses, Mac support
+- [Hackabacus vs Macabacus](https://www.hackabacus.com/hackabacus-vs-macabacus): differences by plan, and when to pick Macabacus
+
+## Guides that don't need the add-in
+
+- [Excel for incoming banking analysts](https://www.hackabacus.com/incoming-analysts): a 4-week plan
+- [Excel shortcuts for investment banking students](https://www.hackabacus.com/blog/excel-shortcuts-investment-banking-students)
+- [Excel shortcuts for private equity analysts](https://www.hackabacus.com/blog/excel-shortcuts-private-equity-analysts)
+- [LBO model formatting](https://www.hackabacus.com/blog/lbo-model-formatting-guide)
+- [Three-statement model formatting, with a free template](https://www.hackabacus.com/blog/three-statement-model-formatting)
+- [Financial model color coding](https://www.hackabacus.com/blog/financial-model-color-coding)
