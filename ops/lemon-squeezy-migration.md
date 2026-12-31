@@ -38,7 +38,13 @@ Existing customers keep the computer limit they have in Lemon Squeezy. New sales
 ## Step 2: Release the add-in (right after step 1 passes)
 
 1. Merge the add-in pull request, raise the version and push the release tag as usual.
-2. Email every customer asking them to update. Older versions only show updates on the ribbon's license button.
+2. Email every customer their key and a link to update. Older versions only show updates on the ribbon's license
+   button. The job `/api/cron/email-update` does this, once per customer:
+   - It needs `RESEND_API_KEY` and hackabacus.com verified in Resend. Release the add-in first.
+   - In Vercel, set `UPDATE_EMAIL=test`, redeploy, and run the job under **Settings > Cron Jobs**. A sample goes to
+     hunter@hackabacus.com.
+   - Set `UPDATE_EMAIL=send`, redeploy, and run it again. When its log shows `customers_waiting: 0`, remove
+     `UPDATE_EMAIL` and redeploy, or new Lemon Squeezy buyers will get the email too.
 
 Until March 31 the server checks imported keys with Lemon Squeezy, so old and new versions work side by side.
 
@@ -60,6 +66,15 @@ Until March 31 the server checks imported keys with Lemon Squeezy, so old and ne
 
 ## Step 4: Move existing subscriptions
 
+Importing licenses does not move billing. Until this step, Lemon Squeezy still charges existing customers, and
+renewals stop on March 31, 2027 for anyone not moved
+([guide](https://docs.lemonsqueezy.com/migration/guide/subscriptions)).
+
+- Card subscriptions keep their price, billing dates, trial and discounts, with no new card entry. Cards issued in
+  India must be reauthorized.
+- PayPal subscriptions cannot move. Those customers must buy again, so contact them yourself.
+- Finish and test step 3 first. Third-party guides say starting this blocks new Lemon Squeezy orders for good.
+
 1. **First**, in Lemon Squeezy add a webhook for `subscription_migrated` to
    `https://www.hackabacus.com/api/webhooks/lemonsqueezy` and save its secret in Vercel.
 2. Start the migration in the Stripe toolkit. Customers get 14 days' notice.
@@ -73,6 +88,11 @@ Until March 31 the server checks imported keys with Lemon Squeezy, so old and ne
 2. Export orders, customers and tax documents from Lemon Squeezy.
 3. Subscriptions that never moved stay licensed until 14 days after their next renewal date.
    Use `npm run licenses -- extend <key> <date>` for anyone who should keep access.
+
+## Lost license keys
+
+`/resend-key` emails a customer their keys, only to the address on the license, at most once an hour. The form
+appears when `RESEND_API_KEY` is set (it does not need Stripe); before that the page tells customers to email support.
 
 ## Student codes
 
@@ -94,6 +114,7 @@ appears when `CHECKOUT_PROVIDER=stripe`; before that the page tells students to 
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Step 3 |
 | `RESEND_API_KEY` | Step 3 |
 | `LICENSE_EMAIL_FROM` | Optional, default `Hackabacus <licenses@hackabacus.com>` |
+| `UPDATE_EMAIL` | Step 2: `test` or `send`. Remove when done |
 | `CHECKOUT_PROVIDER` | Set to `stripe` to switch the buttons |
 | `LEMONSQUEEZY_WEBHOOK_SECRET` | Step 4 |
 | `LEMONSQUEEZY_CUTOFF` | Optional, default `2027-03-31T00:00:00Z` |

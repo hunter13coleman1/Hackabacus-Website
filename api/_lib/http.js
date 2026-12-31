@@ -1,3 +1,13 @@
+import { timingSafeEqual } from 'node:crypto';
+
+/** Vercel sends CRON_SECRET with each scheduled run. */
+export function isCronRequest(request) {
+  const secret = process.env.CRON_SECRET;
+  const given = Buffer.from(request.headers.get('authorization') || '');
+  const expected = Buffer.from(`Bearer ${secret}`);
+  return Boolean(secret) && given.length === expected.length && timingSafeEqual(given, expected);
+}
+
 export const json = (body, status = 200) =>
   Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 

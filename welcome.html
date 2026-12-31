@@ -52,7 +52,7 @@
         } catch (err) { /* try again */ }
         await new Promise((r) => setTimeout(r, 2000));
       }
-      status.textContent = 'We could not show your key here. Check your email, or write to hunter@hackabacus.com and we will send it.';
+      status.innerHTML = 'We could not show your key here. Check your email, or <a href="/resend-key">have it sent again</a>.';
     })();
   </script>
 </body>

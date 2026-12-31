@@ -1,9 +1,13 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "crons": [{ "path": "/api/cron/import-lemonsqueezy", "schedule": "23 9 * * *" }],
+  "crons": [
+    { "path": "/api/cron/import-lemonsqueezy", "schedule": "23 9 * * *" },
+    { "path": "/api/cron/email-update", "schedule": "7 15 * * *" }
+  ],
   "functions": {
-    "api/cron/import-lemonsqueezy.js": { "includeFiles": "db/schema.sql", "maxDuration": 60 }
+    "api/cron/import-lemonsqueezy.js": { "includeFiles": "db/schema.sql", "maxDuration": 60 },
+    "api/cron/email-update.js": { "includeFiles": "db/schema.sql", "maxDuration": 300 }
   },
   "rewrites": [
     {

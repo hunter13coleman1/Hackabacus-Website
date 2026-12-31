@@ -26,6 +26,9 @@ create table if not exists licenses (
   updated_at                 timestamptz not null default now()
 );
 
+-- When the customer was emailed to install the version that works after Lemon Squeezy.
+alter table licenses add column if not exists update_emailed_at timestamptz;
+
 create index if not exists licenses_email_idx on licenses (lower(customer_email));
 create index if not exists licenses_ls_subscription_idx on licenses (ls_subscription_id);
 create index if not exists licenses_ls_order_idx on licenses (ls_order_id);
