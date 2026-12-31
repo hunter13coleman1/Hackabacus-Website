@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { addLicense, outside, query, setup } from './helpers.js';
-import { sendUpdateEmails } from '../api/_lib/email.js';
+import { sendEmail, sendUpdateEmails } from '../api/_lib/email.js';
 import { GET } from '../api/cron/email-update.js';
 
 setup();
@@ -51,6 +51,20 @@ test('each active customer gets one email with only their own keys, however ofte
   assert.ok(!JSON.stringify(body).includes('@'));
   await run('send');
   assert.equal(outside.calls.length, 2);
+});
+
+test('the download link is clickable, and readable in plain text', async () => {
+  await customers();
+  await run('test');
+  const [{ html, text }] = sent();
+  assert.ok(html.includes('then <a href="https://www.hackabacus.com/download">download the latest version</a> and run'));
+  assert.ok(text.includes('then download the latest version (https://www.hackabacus.com/download) and run'));
+});
+
+test('only links to our own site are clickable', async () => {
+  outside.handler = () => Response.json({ id: 'e' });
+  await sendEmail({ to: 'a@example.com', subject: 's', lines: ['[x](https://evil.example/)', 'https://www.hackabacus.com.evil.example/a', 'See https://www.hackabacus.com/a.'] });
+  assert.deepEqual(sent()[0].html.match(/<a [^>]*>/g), ['<a href="https://www.hackabacus.com/a">']);
 });
 
 test('overlapping runs never email anyone twice', async () => {

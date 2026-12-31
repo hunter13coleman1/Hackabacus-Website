@@ -2,6 +2,12 @@ import { query } from './db.js';
 
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
+// Links to our own site: a bare address, or [words](address). Other addresses stay plain text,
+// so nothing a customer typed as their name can become a link.
+const LINK = /\[([^\]]+)\]\((https:\/\/www\.hackabacus\.com\/[^\s)]*)\)|https:\/\/www\.hackabacus\.com\/[^\s]*[^\s.,)]/g;
+const linkHtml = (line) => escapeHtml(line).replace(LINK, (url, words, target) => `<a href="${target || url}">${words || url}</a>`);
+const linkText = (line) => line.replace(LINK, (url, words, target) => (words ? `${words} (${target})` : url));
+
 const REPLY_TO = 'hunter@hackabacus.com';
 
 const greeting = ({ customer_name: name }) => (name ? `Hi ${name.split(' ')[0]},` : 'Hi,');
@@ -75,7 +81,7 @@ const updateEmail = (rows) => ({
   lines: [
     greeting(rows[0]),
     'Please install the latest version of Hackabacus. Licenses now run on our own system, and older versions will stop working after March 31, 2027.',
-    'Close Excel and PowerPoint, then download and run the installer: https://www.hackabacus.com/download',
+    'Close Excel and PowerPoint, then [download the latest version](https://www.hackabacus.com/download) and run the installer.',
     'You should stay activated. If Hackabacus ever asks for a license key, open the Hackabacus tab, click Activate, and paste this:',
     ...rows.map((l) => l.key),
     'If other people use this key, please forward this email to them.',
@@ -121,7 +127,7 @@ export async function sendUpdateEmails(limit, pauseMs = 600) {
   return result;
 }
 
-/** Each line becomes a paragraph. Lines equal to `code` (a string or a list) are shown in a box. */
+/** Each line becomes a paragraph, with links to our site clickable. Lines equal to `code` (a string or a list) are shown in a box. */
 export async function sendEmail({ to, subject, lines, code, idempotencyKey }) {
   if (!process.env.RESEND_API_KEY) throw new Error(`RESEND_API_KEY is not set, so "${subject}" was not emailed`);
   const res = await fetch('https://api.resend.com/emails', {
@@ -136,10 +142,10 @@ export async function sendEmail({ to, subject, lines, code, idempotencyKey }) {
       reply_to: REPLY_TO,
       to: [to],
       subject,
-      text: lines.join('\n\n'),
+      text: lines.map(linkText).join('\n\n'),
       html: lines.map((l) => ([code].flat().includes(l)
         ? `<p style="font:16px monospace;background:#F5F3EE;padding:12px">${escapeHtml(l)}</p>`
-        : `<p>${escapeHtml(l)}</p>`)).join(''),
+        : `<p>${linkHtml(l)}</p>`)).join(''),
     }),
     signal: AbortSignal.timeout(8000),
   });
